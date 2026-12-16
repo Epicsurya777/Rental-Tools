@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title">
+  <title id="title">Tool photo unavailable</title>
+  <rect width="640" height="360" fill="#e8eef5"/>
+  <g fill="none" stroke="#52677f" stroke-linecap="round" stroke-linejoin="round" stroke-width="14">
+    <path d="m244 222 103-103a56 56 0 0 0 73-69l-34 34-41-8-8-41 34-34a56 56 0 0 0-69 73L199 177"/>
+    <path d="m188 188 85 85M169 207l66 66"/>
+  </g>
+  <text x="320" y="324" fill="#52677f" font-family="Arial,sans-serif" font-size="20" text-anchor="middle">Tool photo unavailable</text>
+</svg>

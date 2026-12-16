@@ -1,0 +1,1462 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../runtime-config.js"></script>
+  <title>Buyer — Rental Tools</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cobalt-brand': '#0077CC',
+        'sky-gear': '#ADE1FD',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#005EA3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0077CC',
+        'light-on-primary-container': '#FDFCFF',
+        'light-secondary': '#2E657C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ADE1FD',
+        'light-on-secondary-container': '#003547',
+        'light-tertiary': '#00628D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007CB1',
+        'light-on-tertiary-container': '#FCFCFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#E3EEFE',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#E3EEFE',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F0F6FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#DCE3F0',
+        'light-on-surface-variant': '#404752',
+        'light-outline': '#717783',
+        'light-outline-variant': '#C0C7D3',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#A1C9FF',
+        'dark-primary': '#A1C9FF',
+        'dark-on-primary': '#00325A',
+        'dark-primary-container': '#0077CC',
+        'dark-on-primary-container': '#FDFCFF',
+        'dark-secondary': '#99CEE9',
+        'dark-on-secondary': '#003547',
+        'dark-secondary-container': '#124F66',
+        'dark-on-secondary-container': '#8BC0DA',
+        'dark-tertiary': '#89CEFF',
+        'dark-on-tertiary': '#00344D',
+        'dark-tertiary-container': '#007CB1',
+        'dark-on-tertiary-container': '#FCFCFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#061A33',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#061A33',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#404752',
+        'dark-on-surface-variant': '#C0C7D3',
+        'dark-outline': '#8A919D',
+        'dark-outline-variant': '#404752',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#0061A7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Tilt Neon"', 'sans-serif'],
+        'headline': ['"Tilt Neon"', 'sans-serif'],
+        'title': ['"Cabin"', 'sans-serif'],
+        'body': ['"Cabin"', 'sans-serif'],
+        'label': ['"Cabin"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'pin-select': '180ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'pin-select': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'pin-select': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Tilt+Neon&amp;family=Cabin:wght@400;600;700&amp;family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes appEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -24; }
+    }
+    .animate-app-enter { animation: appEnter 0.2s ease-out both; }
+    .animate-card-1 { animation: appEnter 0.2s ease-out 0.03s both; }
+    .animate-card-2 { animation: appEnter 0.2s ease-out 0.06s both; }
+    .animate-dash-flow { animation: dashFlow 1.6s linear infinite; }
+    .interactive-card {
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-app-enter, .animate-card-1, .animate-card-2, .animate-dash-flow { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-[1024px] flex flex-col transition-colors duration-state-change ease-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared App Shell Header -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="../home_rental_tools/code.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxtD4MyKk_Z5IO4dbec_ux7b84aF36eylM2-P-UxN2tcB5_HipQWV7cFLWma3_8rDInv2HJXsrDIDoMQtXQ7s7U1bCi8QCtEICXfSlBYGFRYRd2ZtxNRphqU2voluo50rEm9AuRUNFk6eH1amlvf-Mwjo98ELKZOVZUB1tkrkhE_gjtuayO0efEMvciMSj8O1hyofMAeI9eOhFQES4mwvM6N38O4eR2w4mjlafXSzEghiUjqn9QLzg4w" alt="Rental Tools logo" class="w-9 h-9 rounded object-contain shrink-0">
+        <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Rental Tools</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+        <a href="../home_rental_tools/code.html" class="px-3.5 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change">Home</a>
+        <a href="../seller_rental_tools/code.html" class="px-3.5 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change">Seller</a>
+        <a href="../buyer_rental_tools/code.html" aria-current="page" class="px-3.5 py-2 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-body text-label-lg font-semibold transition-colors duration-state-change ease-state-change">Buyer</a>
+        <a href="../profile_rental_tools/code.html" class="px-3.5 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change">Profile</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <select id="lang-select" aria-label="Select language" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface px-2 py-1 font-mono text-mono-sm cursor-pointer">
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+          <option value="fr">FR</option>
+          <option value="hi">HI</option>
+        </select>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface flex items-center justify-center hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <a href="../buyer_rental_tools/code.html" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_cart</span>
+          <span id="header-cart-count" class="font-mono text-label-sm tabular-nums">2</span>
+        </a>
+
+        <a href="../profile_rental_tools/code.html" class="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBz2cjvgRNhJVQulLsMugeLu8JFX8gyzRm-kcoFCOMzwNlOuWRDB7uaXFIjE4LqaUeQKLu5kQkWr0CeAU5CUGgQUa3SzfXP2_n2XliwBQWHaTRFEKpzHTMsgxR5hTNWeEWrw9AfIcJ9iDflJjd0Ll3N3nYYHZTG7ZmJaYW0ULLUqxMFTUijcORAcJGegLBlTAcArXwdezdLkIjWqJ7Ep2ZY7HvHZg4BvHLds2GL3dIjt-uMczse" alt="Marcus Vance" class="w-7 h-7 rounded-full object-cover">
+          <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface hidden lg:inline">Marcus Vance</span>
+        </a>
+      </div>
+    </div>
+
+    <nav aria-label="Mobile navigation" class="md:hidden border-t border-light-outline-variant dark:border-dark-outline-variant px-4 py-2 flex items-center justify-between gap-1 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <a href="../home_rental_tools/code.html" class="flex-1 text-center py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md">Home</a>
+      <a href="../seller_rental_tools/code.html" class="flex-1 text-center py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md">Seller</a>
+      <a href="../buyer_rental_tools/code.html" aria-current="page" class="flex-1 text-center py-1.5 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-body text-label-md font-semibold">Buyer</a>
+      <a href="../profile_rental_tools/code.html" class="flex-1 text-center py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md">Profile</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 w-full max-w-[1280px] mx-auto px-4 md:px-6 py-6 md:py-8 flex flex-col gap-6">
+
+    <div>
+      <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface">Buyer Cart, Payment &amp; Order Tracking</h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+        Track your active order and set up bookings. Payment records remain pending; no charge is processed.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <template id="legacy-static-tracker">
+      <!-- Left: Satellite Order Tracking Map (Buyer Only) -->
+      <section class="lg:col-span-7 flex flex-col gap-6">
+        <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+          <div class="px-4 py-3 border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-light-tertiary dark:bg-dark-tertiary" aria-hidden="true"></span>
+              <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Order #RT-881 · Satellite Tracker</h2>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm tabular-nums">ETA 14 min</span>
+          </div>
+
+          <div class="relative h-64 w-full bg-light-inverse-surface overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2an3610E8KeQzpFT7iqezFKbbb8aorFfnIrijTcQHqLd_cV5r7DqDqNsLSI3XrRj2_6vWiyLN_OLnVOZWam_iRlPpXrh5rGMVQvzcPOHQju9LbHQ27zdddXcNMY7R7CGWzQ-zrWLclCQ26-6hiGJdlWyfLpErMOvHWHryVLoywSLUsBATUXLmGKz6mMhVDsI4IhT2jlulTtgA-HvpJBhTwGshblGGlA4xYBHjH3UNFkJ3wn5r" alt="Satellite aerial map of courier delivery route" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-light-inverse-surface/15 pointer-events-none" aria-hidden="true"></div>
+
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 700 250" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 160 175 L 360 175" stroke="#0B1C30" stroke-width="6" stroke-linecap="round" opacity="0.5" fill="none"></path>
+              <path d="M 160 175 L 360 175" stroke="#0077CC" stroke-width="4" stroke-linecap="round" fill="none"></path>
+              <path d="M 360 175 L 520 175 L 520 75" stroke="#0B1C30" stroke-width="5" stroke-linecap="round" opacity="0.5" fill="none"></path>
+              <path d="M 360 175 L 520 175 L 520 75" stroke="#ADE1FD" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round" fill="none"></path>
+            </svg>
+
+            <div style="left: 23%; top: 70%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline font-mono text-mono-sm shadow-md">
+              Bayview Depot
+            </div>
+
+            <div style="left: 51%; top: 70%;" class="absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-tertiary text-light-on-tertiary border-2 border-light-surface-container-lowest font-mono text-mono-sm shadow-lg">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">local_shipping</span>
+              <span>Van #04</span>
+            </div>
+
+            <div style="left: 74%; top: 30%;" class="absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container border-2 border-light-surface-container-lowest font-mono text-mono-sm font-semibold shadow-md">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">flag</span>
+              <span>440 Townsend St</span>
+            </div>
+          </div>
+
+          <!-- 4-Step Delivery Progress -->
+          <div class="p-4 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-4">
+            <div class="grid grid-cols-4 gap-2">
+              <div class="flex flex-col gap-1">
+                <div class="h-1.5 rounded-full bg-light-tertiary dark:bg-dark-tertiary"></div>
+                <span class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">Confirmed</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="h-1.5 rounded-full bg-light-tertiary dark:bg-dark-tertiary"></div>
+                <span class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">Inspected</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="h-1.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container"></div>
+                <span class="font-body text-label-sm font-semibold text-light-on-surface dark:text-dark-on-surface">En Route</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="h-1.5 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant"></div>
+                <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Jobsite</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAKuhkYRT2osck_nCNf-UFnMCCJhnApp0ZMswyQKZf7rZFhkQn1ybk-0FVADpMlR7tFq4dzTxG1h6Z-8OJCYTkjMU_arv1hQbcpujmxB9-Rm8feERe83CCOKiUXHKpczRXM3n5e-xXjYMHqY_gWbx1ZNowfY7zOZqEbQhA4gXTUrajvbD8BDxjNMPZaVYx3iJjGf7M5inrckpTyd5Spl2AbEdD7CovQXVuNj4QfWqgmkLeN0BkmToq1Lw" alt="18V Brushless Hammer Drill" class="w-12 h-12 rounded object-cover border border-light-outline-variant">
+                <div>
+                  <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">18V Brushless Hammer Drill</p>
+                  <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Slot: 09:00 AM – 01:00 PM (4h)</p>
+                </div>
+              </div>
+              <button id="extend-btn" type="button" class="px-3.5 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-md font-semibold hover:bg-light-primary-container hover:text-light-on-primary-container active:scale-[0.98] transition-transform duration-state-change ease-state-change cursor-pointer">
+                Extend +2h (₹700)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      </template>
+
+      <section class="lg:col-span-7 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-3">
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Live Order Tracking</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Select Track Order from one of your bookings to view the seller’s shared GPS location on the map.
+        </p>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          If location sharing is not active, the map will show “Location not available.” Choose your delivery destination on the map when booking.
+        </p>
+      </section>
+
+      <!-- Right: Buyer Cart, Time Picker & Payment Options -->
+      <section class="lg:col-span-5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
+        <header class="flex items-center justify-between">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Rental Cart &amp; Checkout</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Set your rental window and choose a method to save with the pending payment record.</p>
+          </div>
+          <span id="cart-badge" class="px-2.5 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm tabular-nums">0 items</span>
+        </header>
+
+        <!-- Cart Items -->
+        <div id="cart-items" class="flex flex-col gap-2.5"></div>
+
+        <!-- Quick Add Gadget to Cart -->
+        <div class="flex items-center gap-2 pt-1">
+          <select id="quick-add-select" aria-label="Add gadget to cart" class="flex-1 min-w-0 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-2.5 py-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
+            <option value="">Loading available tools...</option>
+          </select>
+          <button id="quick-add-btn" type="button" class="shrink-0 px-3 py-2 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-body text-label-md font-semibold flex items-center gap-1 hover:opacity-90 active:scale-[0.97] transition-transform duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_shopping_cart</span>
+            <span>Add</span>
+          </button>
+        </div>
+        <p id="quick-add-error" class="text-sm text-red-600 dark:text-red-400" hidden></p>
+
+        <!-- Date & Start Time -->
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Date</span>
+            <input id="booking-date" type="date" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3 py-2 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
+          </label>
+          <div class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Start Time (12h)</span>
+            <div class="flex items-center gap-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-2 py-1.5">
+              <input id="start-hour-input" type="number" min="1" max="12" value="10" aria-label="Start hour (1 to 12)" class="w-11 bg-transparent text-center font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface border-0 p-0 focus:ring-0 tabular-nums">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">:</span>
+              <input id="start-min-input" type="number" min="0" max="59" value="00" aria-label="Start minute (0 to 59)" class="w-11 bg-transparent text-center font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface border-0 p-0 focus:ring-0 tabular-nums">
+              <button id="start-ampm-btn" type="button" class="ml-auto px-2 py-0.5 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-mono text-mono-sm font-semibold cursor-pointer hover:opacity-90 active:scale-[0.96] transition-transform duration-state-change">
+                AM
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded border border-light-outline-variant dark:border-dark-outline-variant p-3">
+          <div>
+            <p class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Delivery destination</p>
+            <p id="destination-selection-status" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">No destination selected.</p>
+          </div>
+          <button id="choose-destination-btn" type="button" class="px-3.5 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-md font-semibold hover:bg-light-primary-container hover:text-light-on-primary-container cursor-pointer">
+            Choose on map
+          </button>
+        </div>
+        <p id="destination-selection-error" role="status" class="text-sm text-red-600 dark:text-red-400" hidden></p>
+        <p id="rental-window-preview" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Window: 10:00 AM – 02:00 PM (4h)</p>
+
+        <!-- Duration Stepper -->
+        <div class="flex flex-col gap-1.5">
+          <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Rental Duration</span>
+          <div class="flex items-center justify-between rounded border border-light-outline-variant dark:border-dark-outline-variant p-2 bg-light-surface-container-lowest dark:bg-dark-surface-container">
+            <button id="dec-hours" type="button" aria-label="Decrease hours" class="w-9 h-9 rounded bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center hover:bg-light-primary-container hover:text-light-on-primary-container active:scale-[0.95] transition-transform duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+            </button>
+            <span id="buyer-hours-label" class="font-mono text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">4 hours</span>
+            <button id="inc-hours" type="button" aria-label="Increase hours" class="w-9 h-9 rounded bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center hover:bg-light-primary-container hover:text-light-on-primary-container active:scale-[0.95] transition-transform duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Payment Method Selector -->
+        <div class="flex flex-col gap-1.5">
+          <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Payment Option</span>
+          <div role="group" aria-label="Payment method" class="grid grid-cols-3 gap-2">
+            <button type="button" data-pay="Card •••• 4242" class="pay-btn py-2 px-2 rounded border border-light-primary bg-light-primary-container text-light-on-primary-container font-body text-label-sm font-semibold cursor-pointer">Card ••4242</button>
+            <button type="button" data-pay="UPI / Instant" class="pay-btn py-2 px-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm font-semibold cursor-pointer">UPI / Instant</button>
+            <button type="button" data-pay="Apple Pay" class="pay-btn py-2 px-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm font-semibold cursor-pointer">Apple Pay</button>
+          </div>
+        </div>
+
+        <!-- Totals -->
+        <div class="pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2">
+          <div class="flex items-center justify-between font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span id="calc-line">Cart subtotal (4h)</span>
+            <span id="calc-subtotal" class="font-mono tabular-nums text-light-on-surface dark:text-dark-on-surface">₹0.00</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant font-body text-title-lg text-light-on-surface dark:text-dark-on-surface">
+            <span>Total</span>
+            <span id="calc-total" class="font-mono tabular-nums">₹0.00</span>
+          </div>
+        </div>
+
+        <button id="confirm-booking-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body font-semibold hover:opacity-90 active:scale-[0.98] transition-transform duration-state-change ease-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+          <span id="pay-btn-label" class="font-body text-label-lg">Create bookings &amp; payment records</span>
+        </button>
+
+        <div id="booking-confirmed" hidden class="rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container px-3.5 py-2.5 flex items-center gap-2 font-body text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pending</span>
+          <span id="booking-confirmation-message">Booking and payment record status will appear here.</span>
+        </div>
+      </section>
+    </div>
+
+    <div id="destination-picker-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="destination-picker-title">
+      <div class="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-4 md:p-5 flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 id="destination-picker-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Choose delivery destination</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Use your current location or click the map to choose a delivery destination.</p>
+          </div>
+          <button id="cancel-destination-picker" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-md cursor-pointer">Close</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="use-current-location-btn" type="button" class="px-3.5 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-md font-semibold hover:bg-light-primary-container hover:text-light-on-primary-container cursor-pointer">Use my current location</button>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">GPS requires browser location permission and HTTPS (or localhost).</span>
+        </div>
+        <div id="destination-picker-map" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant" style="height: 360px;"></div>
+        <p id="destination-picker-status" role="status" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Select a point on the map.</p>
+        <div class="flex justify-end gap-2">
+          <button id="save-destination-btn" type="button" disabled class="px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md font-semibold disabled:opacity-50 cursor-pointer">Use this destination</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tracking-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="tracking-modal-title">
+      <div class="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-4 md:p-5 flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 id="tracking-modal-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Live order tracking</h2>
+            <p id="tracking-status" role="status" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Loading tracking information…</p>
+          </div>
+          <button id="close-tracking-modal" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-md cursor-pointer">Close</button>
+        </div>
+        <div id="tracking-map" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant" style="height: 400px;"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p id="tracking-last-updated" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Last updated: —</p>
+          <button id="set-tracking-destination-btn" type="button" hidden class="px-3.5 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-md font-semibold hover:bg-light-primary-container hover:text-light-on-primary-container cursor-pointer">Set destination on map</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Shared App Shell Footer -->
+  <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low py-6 px-4 md:px-6 mt-auto">
+    <div class="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rental Tools · Peer-to-peer electrical &amp; workshop equipment dispatch</p>
+      <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Live GPS Telemetry · Insured up to ₹4,00,000</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script data-stitch-original-script="2a0f7fcb6114b87f===../../images/tool_multimeter.jpg|||657028e0de8d6fe6===../../images/tool_oscilloscope.jpg">
+    (function () {
+      let hours = 4;
+      let payMethod = 'Card •••• 4242';
+      window.rentalBookingDestination = null;
+      const API_URL = window.RENTAL_TOOLS_API_BASE;
+      const hoursLabel = document.getElementById('buyer-hours-label');
+      const calcLine = document.getElementById('calc-line');
+      const calcSubtotal = document.getElementById('calc-subtotal');
+      const calcTotal = document.getElementById('calc-total');
+      const payBtnLabel = document.getElementById('pay-btn-label');
+      const confirmBtn = document.getElementById('confirm-booking-btn');
+      const confirmedBox = document.getElementById('booking-confirmed');
+      const extendBtn = document.getElementById('extend-btn');
+      const cartBadge = document.getElementById('cart-badge');
+      const headerCartCount = document.getElementById('header-cart-count');
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const startHourInput = document.getElementById('start-hour-input');
+      const startMinInput = document.getElementById('start-min-input');
+      const startAmpmBtn = document.getElementById('start-ampm-btn');
+      const bookingDateInput = document.getElementById('booking-date');
+      const windowPreview = document.getElementById('rental-window-preview');
+      const confirmationMessage = document.getElementById('booking-confirmation-message');
+      const quickAddError = document.getElementById('quick-add-error');
+      let ampm = 'AM';
+
+      const today = new Date();
+      const localToday = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+      bookingDateInput.min = localToday;
+      bookingDateInput.value = localToday;
+
+      function formatClock(totalMinutes) {
+        const mins = ((totalMinutes % 1440) + 1440) % 1440;
+        const h24 = Math.floor(mins / 60);
+        const m = mins % 60;
+        const period = h24 >= 12 ? 'PM' : 'AM';
+        const h12 = h24 % 12 || 12;
+        return `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${period}`;
+      }
+
+      function updateWindowPreview() {
+        let h12 = Math.min(12, Math.max(1, parseInt(startHourInput.value, 10) || 10));
+        let m = Math.min(59, Math.max(0, parseInt(startMinInput.value, 10) || 0));
+        const h24 = ampm === 'PM' ? (h12 === 12 ? 12 : h12 + 12) : (h12 === 12 ? 0 : h12);
+        const startMins = h24 * 60 + m;
+        const endMins = startMins + hours * 60;
+        windowPreview.textContent = `Window: ${formatClock(startMins)} – ${formatClock(endMins)} (${hours}h)`;
+      }
+
+      function getBookingStart() {
+        if (!bookingDateInput.value) return null;
+
+        const hour12 = Number(startHourInput.value);
+        const minute = Number(startMinInput.value);
+        if (!Number.isInteger(hour12) || hour12 < 1 || hour12 > 12 ||
+            !Number.isInteger(minute) || minute < 0 || minute > 59) {
+          return null;
+        }
+
+        const hour24 = ampm === 'PM'
+          ? (hour12 === 12 ? 12 : hour12 + 12)
+          : (hour12 === 12 ? 0 : hour12);
+        const [year, month, day] = bookingDateInput.value.split('-').map(Number);
+        return new Date(year, month - 1, day, hour24, minute, 0, 0);
+      }
+
+      function toLocalDateTime(value) {
+        const pad = number => String(number).padStart(2, '0');
+        return `${value.getFullYear()}-${pad(value.getMonth() + 1)}-${pad(value.getDate())}` +
+          `T${pad(value.getHours())}:${pad(value.getMinutes())}:${pad(value.getSeconds())}`;
+      }
+
+      startHourInput.addEventListener('input', updateWindowPreview);
+      startMinInput.addEventListener('input', updateWindowPreview);
+      bookingDateInput.addEventListener('change', updateWindowPreview);
+      startMinInput.addEventListener('blur', () => {
+        const m = Math.min(59, Math.max(0, parseInt(startMinInput.value, 10) || 0));
+        startMinInput.value = String(m).padStart(2, '0');
+      });
+      startAmpmBtn.addEventListener('click', () => {
+        ampm = ampm === 'AM' ? 'PM' : 'AM';
+        startAmpmBtn.textContent = ampm;
+        updateWindowPreview();
+      });
+
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        try { localStorage.setItem('rt-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      }
+      try { if (localStorage.getItem('rt-theme') === 'dark') applyTheme(true); } catch (e) {}
+      themeToggle.addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark')));
+
+      function formatINR(val) {
+        return '₹' + val.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      const DEFAULT_CART = [];
+      const cartItemsContainer = document.getElementById('cart-items');
+      const quickAddSelect = document.getElementById('quick-add-select');
+      const quickAddBtn = document.getElementById('quick-add-btn');
+
+      function getCart() {
+        try {
+          const raw = localStorage.getItem('rt-cart');
+          if (raw === null) {
+            localStorage.setItem('rt-cart', JSON.stringify(DEFAULT_CART));
+            return DEFAULT_CART.slice();
+          }
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+
+          const validItems = parsed.filter(item =>
+            item && (item.pending_booking_id ||
+              (Number.isSafeInteger(Number(item.id)) && Number(item.id) > 0))
+          );
+          if (validItems.length !== parsed.length) {
+            localStorage.setItem('rt-cart', JSON.stringify(validItems));
+          }
+          return validItems;
+        } catch (e) {
+          return DEFAULT_CART.slice();
+        }
+      }
+
+      function escapeHTML(value) {
+        return String(value ?? '').replace(/[&<>"']/g, char => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#039;'
+        })[char]);
+      }
+
+      function saveCart(items) {
+        try { localStorage.setItem('rt-cart', JSON.stringify(items)); } catch (e) {}
+      }
+
+      function renderCartRows() {
+        const items = getCart();
+        if (items.length === 0) {
+          cartItemsContainer.innerHTML = '<div class="p-4 text-center rounded border border-dashed border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Your cart is empty. Add a gadget below or from Home.</div>';
+        } else {
+          cartItemsContainer.innerHTML = items.map(item => {
+            const availableQuantity = Number.isSafeInteger(Number(item.available_quantity)) &&
+              Number(item.available_quantity) > 0 ? Number(item.available_quantity) : 1;
+            const quantity = Math.min(
+              availableQuantity,
+              Math.max(1, Number.isSafeInteger(Number(item.quantity)) ? Number(item.quantity) : 1)
+            );
+            return `
+            <div data-id="${escapeHTML(item.id)}" data-rate="${Number(item.rate)}" class="cart-row flex items-center justify-between gap-3 p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <img src="${escapeHTML(window.RENTAL_TOOLS_IMAGE_URL(item.img))}" alt="${escapeHTML(item.title)}" class="w-12 h-12 rounded object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0 flex-1">
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface truncate">${escapeHTML(item.title)}</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">₹${Number(item.rate).toLocaleString('en-IN')}/hr</p>
+              </div>
+              <label class="flex items-center gap-2 font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Qty
+                <input type="number" min="1" max="${availableQuantity}" value="${quantity}" data-quantity-id="${escapeHTML(item.id)}"
+                  aria-label="Quantity for ${escapeHTML(item.title)}"
+                  ${item.pending_booking_id ? 'disabled' : ''}
+                  class="cart-quantity w-16 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-2 py-1 text-light-on-surface dark:text-dark-on-surface">
+              </label>
+              <button type="button" data-remove-id="${escapeHTML(item.id)}" class="remove-cart-item text-light-on-surface-variant hover:text-light-error cursor-pointer" aria-label="Remove ${escapeHTML(item.title)}">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+          `;
+          }).join('');
+
+          cartItemsContainer.querySelectorAll('.remove-cart-item').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.removeId;
+              saveCart(getCart().filter(i => String(i.id) !== id));
+              renderCartRows();
+            });
+
+            cartItemsContainer.querySelectorAll('.cart-quantity').forEach(input => {
+              input.addEventListener('change', () => {
+                const quantity = Number(input.value);
+                const maximum = Number(input.max);
+                if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > maximum) {
+                  quickAddError.textContent = `Quantity must be between 1 and ${maximum}.`;
+                  quickAddError.hidden = false;
+                  input.value = String(getCart().find(item => String(item.id) === input.dataset.quantityId)?.quantity || 1);
+                  return;
+                }
+                const updated = getCart().map(item => String(item.id) === input.dataset.quantityId
+                  ? { ...item, quantity }
+                  : item);
+                saveCart(updated);
+                quickAddError.hidden = true;
+                renderCartRows();
+              });
+            });
+          });
+        }
+        renderCalc();
+      }
+
+      function renderCalc() {
+        const rows = document.querySelectorAll('.cart-row');
+        let hourlySum = 0;
+        rows.forEach(r => {
+          hourlySum += Number(r.dataset.rate) * Number(r.querySelector('.cart-quantity').value);
+        });
+        const sub = hourlySum * hours;
+        const tot = rows.length > 0 ? sub : 0;
+        cartBadge.textContent = `${rows.length} item${rows.length === 1 ? '' : 's'}`;
+        headerCartCount.textContent = String(rows.length);
+        hoursLabel.textContent = `${hours} hours`;
+        calcLine.textContent = `Cart subtotal (${hours}h)`;
+        calcSubtotal.textContent = formatINR(sub);
+        calcTotal.textContent = formatINR(tot);
+        payBtnLabel.textContent = rows.length
+          ? `Create ${rows.length} booking${rows.length === 1 ? '' : 's'} · ${formatINR(tot)}`
+          : 'Add tools to create bookings';
+        confirmBtn.disabled = rows.length === 0;
+        updateWindowPreview();
+      }
+
+      async function loadQuickAddTools() {
+        quickAddSelect.replaceChildren(new Option('Loading available tools...', ''));
+        quickAddBtn.disabled = true;
+        quickAddError.hidden = true;
+
+        try {
+          const response = await fetch(`${API_URL}/tools`);
+          const tools = await response.json();
+
+          if (!response.ok) {
+            throw new Error(tools.message || 'Unable to load available tools');
+          }
+
+          quickAddSelect.replaceChildren(new Option('Select a tool...', ''));
+          const rentalTools = tools.filter(tool =>
+            (tool.listing_type || 'rent') !== 'sale' &&
+            Number.isFinite(Number(tool.hourly_rate)) &&
+            Number(tool.hourly_rate) > 0 &&
+            Number(tool.quantity == null ? 1 : tool.quantity) > 0
+          );
+          rentalTools.forEach(tool => {
+            const option = new Option(
+              `${tool.name} (${formatINR(Number(tool.hourly_rate))}/hr · ${Number(tool.quantity) || 1} available)`,
+              String(tool.tool_id)
+            );
+            option.dataset.title = tool.name;
+            option.dataset.rate = String(tool.hourly_rate);
+            option.dataset.imageUrl = tool.image_url || '';
+            option.dataset.quantity = String(tool.quantity == null ? 1 : Number(tool.quantity));
+            quickAddSelect.add(option);
+          });
+
+          if (rentalTools.length === 0) {
+            quickAddSelect.replaceChildren(new Option('No rental tools available', ''));
+            return;
+          }
+
+          quickAddBtn.disabled = false;
+        } catch (error) {
+          quickAddSelect.replaceChildren(new Option('Unable to load tools', ''));
+          quickAddError.textContent = error.message;
+          quickAddError.hidden = false;
+        }
+      }
+
+      quickAddBtn.addEventListener('click', () => {
+        const option = quickAddSelect.selectedOptions[0];
+        if (!option || !option.value) return;
+
+        const items = getCart();
+        const id = option.value;
+        if (!items.some(i => String(i.id) === id)) {
+          items.push({
+            id,
+            title: option.dataset.title,
+            rate: Number(option.dataset.rate),
+            img: window.RENTAL_TOOLS_IMAGE_URL(option.dataset.imageUrl),
+            quantity: 1,
+            available_quantity: Number(option.dataset.quantity) || 1
+          });
+          saveCart(items);
+          renderCartRows();
+          quickAddError.hidden = true;
+        } else {
+          quickAddError.textContent = 'This tool is already in your cart.';
+          quickAddError.hidden = false;
+        }
+      });
+
+      renderCartRows();
+      loadQuickAddTools();
+
+      document.querySelectorAll('.pay-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          payMethod = btn.dataset.pay;
+          document.querySelectorAll('.pay-btn').forEach(b => {
+            b.className = 'pay-btn py-2 px-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm font-semibold cursor-pointer transition-colors duration-150';
+          });
+          btn.className = 'pay-btn py-2 px-2 rounded border border-light-primary bg-light-primary-container text-light-on-primary-container font-body text-label-sm font-semibold cursor-pointer transition-colors duration-150';
+          renderCalc();
+        });
+      });
+
+      document.getElementById('inc-hours').addEventListener('click', () => { if (hours < 24) { hours += 1; renderCalc(); } });
+      document.getElementById('dec-hours').addEventListener('click', () => { if (hours > 1) { hours -= 1; renderCalc(); } });
+      confirmBtn.addEventListener('click', async () => {
+        const token = localStorage.getItem('token');
+        const items = getCart();
+        confirmedBox.hidden = false;
+
+        if (!token) {
+          confirmationMessage.textContent = 'Please log in before creating bookings.';
+          return;
+        }
+
+        if (items.length === 0) {
+          confirmationMessage.textContent = 'Your cart is empty.';
+          return;
+        }
+
+        if (
+          !window.rentalBookingDestination &&
+          items.some(item => !item.pending_booking_id)
+        ) {
+          const destinationError = document.getElementById('destination-selection-error');
+          destinationError.textContent = 'Choose a delivery destination on the map before creating a booking.';
+          destinationError.hidden = false;
+          confirmationMessage.textContent = destinationError.textContent;
+          return;
+        }
+
+        const start = getBookingStart();
+        if (!start || start <= new Date()) {
+          confirmationMessage.textContent = 'Choose a valid future date and start time.';
+          return;
+        }
+
+        const end = new Date(start.getTime() + hours * 60 * 60 * 1000);
+        const start_at = toLocalDateTime(start);
+        const end_at = toLocalDateTime(end);
+        const completed = [];
+        const failed = [];
+
+        confirmBtn.disabled = true;
+        payBtnLabel.textContent = 'Creating bookings...';
+
+        try {
+          for (const item of items) {
+            try {
+              const toolId = Number(item.id);
+              if (!item.pending_booking_id && (!Number.isSafeInteger(toolId) || toolId <= 0)) {
+                throw new Error('This cart item is not linked to a database tool. Remove it and add it again.');
+              }
+
+              let bookingId = item.pending_booking_id;
+              if (!bookingId) {
+                const bookingResponse = await fetch(`${API_URL}/bookings`, {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${token}`
+                  },
+                  body: JSON.stringify({
+                    tool_id: toolId,
+                    quantity: Number(item.quantity) || 1,
+                    start_at,
+                    end_at,
+                    destination_latitude: window.rentalBookingDestination.latitude,
+                    destination_longitude: window.rentalBookingDestination.longitude
+                  })
+                });
+                const bookingData = await bookingResponse.json();
+                if (!bookingResponse.ok) {
+                  throw new Error(bookingData.message || 'Booking failed');
+                }
+
+                bookingId = bookingData.booking_id;
+                item.pending_booking_id = bookingId;
+                saveCart(items);
+              }
+
+              const paymentResponse = await fetch(`${API_URL}/payments`, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Authorization: `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                  booking_id: bookingId,
+                  payment_method: payMethod
+                })
+              });
+              const paymentData = await paymentResponse.json();
+              if (!paymentResponse.ok) {
+                throw new Error(paymentData.message || 'Payment record creation failed');
+              }
+
+              completed.push({
+                id: String(item.id),
+                title: item.title,
+                bookingId,
+                paymentId: paymentData.payment_id
+              });
+            } catch (error) {
+              failed.push({
+                item,
+                message: error.message || 'Checkout failed'
+              });
+            }
+          }
+
+          const completedItems = new Set(completed.map(result => result.id));
+          const remainingItems = items.filter(item => !completedItems.has(String(item.id)));
+          saveCart(remainingItems);
+          renderCartRows();
+
+          const successMessage = completed.length
+            ? `Created ${completed.length} booking(s) and payment record(s). Records are pending; no payment was charged. Booking IDs: ${completed.map(result => result.bookingId).join(', ')}. Payment IDs: ${completed.map(result => result.paymentId).join(', ')}.`
+            : 'No bookings were completed.';
+          const failureMessage = failed.length
+            ? ` Remaining items: ${failed.map(result => `${result.item.title}: ${result.message}`).join('; ')}`
+            : '';
+          confirmationMessage.textContent = successMessage + failureMessage;
+
+          if (completed.length > 0) {
+            document.dispatchEvent(new Event('rental-bookings-updated'));
+          }
+        } catch (error) {
+          confirmationMessage.textContent = error.message || 'Checkout failed. Please try again.';
+        } finally {
+          confirmBtn.disabled = getCart().length === 0;
+          renderCalc();
+        }
+      });
+      if (extendBtn) {
+        extendBtn.addEventListener('click', () => {
+          extendBtn.textContent = 'Extended +2h (Confirmed)';
+          extendBtn.classList.add('bg-light-primary-container', 'text-light-on-primary-container');
+        });
+      }
+
+      // Simple entrance & live map route indicator
+      document.querySelectorAll('section .rounded-md, section.rounded-md').forEach((el, idx) => {
+        el.classList.add('interactive-card', idx === 0 ? 'animate-card-1' : 'animate-card-2');
+      });
+      const dashedRoute = document.querySelector('svg path[stroke-dasharray]');
+      if (dashedRoute) dashedRoute.classList.add('animate-dash-flow');
+      const liveDot = document.querySelector('.w-2\\.5.h-2\\.5.rounded-full');
+      if (liveDot) liveDot.classList.add('animate-pulse');
+    })();
+  </script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const API_URL = window.RENTAL_TOOLS_API_BASE;
+    const token = localStorage.getItem("token");
+
+    const main = document.querySelector("main");
+
+    if (!main) return;
+
+    main.insertAdjacentHTML("beforeend", `
+        <section class="w-full rounded-lg border border-light-outline-variant dark:border-dark-outline-variant p-5 mt-6">
+            <div class="flex justify-between items-center mb-5">
+                <h2 class="text-xl font-bold text-light-on-surface dark:text-dark-on-surface">
+                    My Rental Bookings
+                </h2>
+                <button id="refresh-bookings"
+                    class="px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-white">
+                    Refresh
+                </button>
+            </div>
+
+            <p id="booking-action-status" role="status" hidden></p>
+            <div id="my-bookings-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <p>Loading bookings...</p>
+            </div>
+        </section>
+    `);
+
+    const container = document.getElementById("my-bookings-list");
+    const trackingModal = document.getElementById("tracking-modal");
+    const trackingStatus = document.getElementById("tracking-status");
+    const trackingLastUpdated = document.getElementById("tracking-last-updated");
+    const destinationModal = document.getElementById("destination-picker-modal");
+    const destinationPickerStatus = document.getElementById("destination-picker-status");
+    const saveDestinationButton = document.getElementById("save-destination-btn");
+    const useCurrentLocationButton = document.getElementById("use-current-location-btn");
+    const destinationSelectionStatus = document.getElementById("destination-selection-status");
+    const destinationSelectionError = document.getElementById("destination-selection-error");
+    const setTrackingDestinationButton = document.getElementById("set-tracking-destination-btn");
+    let activeTrackingBookingId = null;
+    let destinationTargetBookingId = null;
+    let draftDestination = null;
+    let currentTrackingDestination = null;
+    let trackingMap = null;
+    let trackingSellerMarker = null;
+    let trackingDestinationMarker = null;
+    let trackingRefreshTimer = null;
+    let trackingRequestActive = false;
+    let destinationMap = null;
+    let destinationMarker = null;
+
+    function showModal(modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+    }
+
+    function hideModal(modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+    }
+
+    function createLeafletMap(element, onMapClick) {
+        if (!window.L) {
+            throw new Error("The map library did not load. Check your internet connection and reload.");
+        }
+
+        const map = window.L.map(element, { scrollWheelZoom: true });
+        window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+        map.fitWorld();
+        if (onMapClick) map.on("click", onMapClick);
+        return map;
+    }
+
+    function validCoordinates(point) {
+        return point &&
+            point.latitude !== null &&
+            point.latitude !== undefined &&
+            point.longitude !== null &&
+            point.longitude !== undefined &&
+            String(point.latitude).trim() !== "" &&
+            String(point.longitude).trim() !== "" &&
+            Number.isFinite(Number(point.latitude)) &&
+            Number.isFinite(Number(point.longitude)) &&
+            Number(point.latitude) >= -90 &&
+            Number(point.latitude) <= 90 &&
+            Number(point.longitude) >= -180 &&
+            Number(point.longitude) <= 180;
+    }
+
+    function setDestinationMarker(point) {
+        if (!destinationMap || !validCoordinates(point)) return;
+        const coordinates = [Number(point.latitude), Number(point.longitude)];
+        if (!destinationMarker) {
+            destinationMarker = window.L.marker(coordinates, { title: "Buyer destination" })
+                .addTo(destinationMap)
+                .bindTooltip("Buyer destination");
+        } else {
+            destinationMarker.setLatLng(coordinates);
+        }
+        draftDestination = {
+            latitude: coordinates[0],
+            longitude: coordinates[1]
+        };
+        destinationMap.setView(coordinates, Math.max(destinationMap.getZoom(), 14));
+        destinationPickerStatus.textContent =
+            `Selected destination: ${coordinates[0].toFixed(6)}, ${coordinates[1].toFixed(6)}`;
+        saveDestinationButton.disabled = false;
+    }
+
+    function getCurrentLocationError(error) {
+        if (error.code === 1) return "Location permission was denied. Allow location access in your browser settings.";
+        if (error.code === 2) return "Your device could not determine its current location.";
+        if (error.code === 3) return "Getting your location timed out. Check your device location settings and try again.";
+        return "Could not obtain your current location.";
+    }
+
+    function getCurrentDevicePosition() {
+        return new Promise((resolve, reject) => {
+            navigator.geolocation.getCurrentPosition(resolve, reject, {
+                enableHighAccuracy: true,
+                maximumAge: 30000,
+                timeout: 20000
+            });
+        });
+    }
+
+    async function selectCurrentLocation() {
+        if (!destinationMap) {
+            destinationPickerStatus.textContent = "The map is not ready yet. Check your internet connection and try again.";
+            return;
+        }
+        if (!window.isSecureContext) {
+            destinationPickerStatus.textContent = "Current location requires HTTPS or localhost. You can still select a point on the map.";
+            return;
+        }
+        if (!navigator.geolocation) {
+            destinationPickerStatus.textContent = "This browser does not support GPS location. You can still select a point on the map.";
+            return;
+        }
+
+        useCurrentLocationButton.disabled = true;
+        destinationPickerStatus.textContent = "Getting your current GPS location…";
+        try {
+            const position = await getCurrentDevicePosition();
+            const coordinates = position.coords;
+            setDestinationMarker({
+                latitude: coordinates.latitude,
+                longitude: coordinates.longitude
+            });
+            const accuracy = Number.isFinite(coordinates.accuracy)
+                ? ` (GPS accuracy about ${Math.round(coordinates.accuracy)} m)`
+                : "";
+            destinationPickerStatus.textContent += accuracy;
+        } catch (error) {
+            destinationPickerStatus.textContent =
+                `${getCurrentLocationError(error)} You can still select a point on the map.`;
+        } finally {
+            useCurrentLocationButton.disabled = false;
+        }
+    }
+
+    function openDestinationPicker(bookingId, startingDestination) {
+        destinationTargetBookingId = bookingId ? String(bookingId) : null;
+        draftDestination = validCoordinates(startingDestination)
+            ? {
+                latitude: Number(startingDestination.latitude),
+                longitude: Number(startingDestination.longitude)
+            }
+            : null;
+        saveDestinationButton.disabled = !draftDestination;
+        destinationPickerStatus.textContent = draftDestination
+            ? `Selected destination: ${draftDestination.latitude.toFixed(6)}, ${draftDestination.longitude.toFixed(6)}`
+            : "Select a point on the map.";
+        if (destinationMarker) destinationMarker.remove();
+        destinationMarker = null;
+        showModal(destinationModal);
+
+        try {
+            if (!destinationMap) {
+                destinationMap = createLeafletMap(
+                    document.getElementById("destination-picker-map"),
+                    event => setDestinationMarker({
+                        latitude: event.latlng.lat,
+                        longitude: event.latlng.lng
+                    })
+                );
+            }
+            window.setTimeout(() => {
+                destinationMap.invalidateSize();
+                if (draftDestination) setDestinationMarker(draftDestination);
+            }, 50);
+        } catch (error) {
+            destinationPickerStatus.textContent = error.message || "Map could not be loaded.";
+        }
+    }
+
+    async function authenticatedRequest(url, options) {
+        const currentToken = localStorage.getItem("token");
+        if (!currentToken) throw new Error("Please log in to continue.");
+        const response = await fetch(url, {
+            ...(options || {}),
+            headers: {
+                ...((options && options.headers) || {}),
+                Authorization: `Bearer ${currentToken}`,
+                ...((options && options.body) ? { "Content-Type": "application/json" } : {})
+            }
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            if (response.status === 404 && /\/bookings\/[^/]+\/(?:tracking|destination)$/.test(url)) {
+                throw new Error("Location tracking is missing from the running backend. Restart the updated backend and try again.");
+            }
+            throw new Error(data.message || `Request failed (${response.status}).`);
+        }
+        return data;
+    }
+
+    function closeTrackingMap() {
+        if (trackingRefreshTimer) {
+            window.clearInterval(trackingRefreshTimer);
+            trackingRefreshTimer = null;
+        }
+        activeTrackingBookingId = null;
+        hideModal(trackingModal);
+    }
+
+    function renderTrackingData(data) {
+        const sellerLocation = validCoordinates(data.location) ? data.location : null;
+        const destination = validCoordinates(data.destination) ? data.destination : null;
+        currentTrackingDestination = destination;
+        const markerPoints = [];
+
+        if (trackingSellerMarker) {
+            trackingSellerMarker.remove();
+            trackingSellerMarker = null;
+        }
+        if (trackingDestinationMarker) {
+            trackingDestinationMarker.remove();
+            trackingDestinationMarker = null;
+        }
+
+        if (sellerLocation) {
+            const point = [Number(sellerLocation.latitude), Number(sellerLocation.longitude)];
+            trackingSellerMarker = window.L.marker(point, { title: "Seller's current location" })
+                .addTo(trackingMap)
+                .bindTooltip("Seller");
+            markerPoints.push(point);
+        }
+        if (destination) {
+            const point = [Number(destination.latitude), Number(destination.longitude)];
+            trackingDestinationMarker = window.L.marker(point, { title: "Buyer delivery destination" })
+                .addTo(trackingMap)
+                .bindTooltip("Destination");
+            markerPoints.push(point);
+        }
+
+        if (markerPoints.length > 1 && !trackingMap._hasCenteredOnOrder) {
+            trackingMap.fitBounds(markerPoints, { padding: [32, 32], maxZoom: 15 });
+            trackingMap._hasCenteredOnOrder = true;
+        } else if (markerPoints.length === 1 && !trackingMap._hasCenteredOnOrder) {
+            trackingMap.setView(markerPoints[0], 14);
+            trackingMap._hasCenteredOnOrder = true;
+        } else if (!markerPoints.length && !trackingMap._hasCenteredOnOrder) {
+            trackingMap.fitWorld();
+        }
+        if (
+            sellerLocation &&
+            trackingMap._hasCenteredOnOrder &&
+            !trackingMap.getBounds().contains([
+                Number(sellerLocation.latitude),
+                Number(sellerLocation.longitude)
+            ])
+        ) {
+            trackingMap.panTo([
+                Number(sellerLocation.latitude),
+                Number(sellerLocation.longitude)
+            ]);
+        }
+
+        const unavailableMessage = data.tracking_status === "stopped"
+            ? "Location not available — sharing stopped."
+            : data.tracking_status === "stale"
+                ? "Location not available — the last update is stale."
+                : "Location not available — seller has not started sharing.";
+        trackingStatus.textContent = sellerLocation
+            ? `Seller location is being shared${data.seller_name ? ` by ${data.seller_name}` : ""}.`
+            : unavailableMessage;
+        if (!destination) {
+            trackingStatus.textContent += " Set the delivery destination on the map.";
+        }
+        trackingLastUpdated.textContent = data.last_updated_at
+            ? `Last updated: ${new Date(data.last_updated_at).toLocaleString()}`
+            : "Last updated: —";
+        setTrackingDestinationButton.hidden = false;
+        setTrackingDestinationButton.textContent = destination
+            ? "Change destination on map"
+            : "Set destination on map";
+    }
+
+    async function refreshTracking() {
+        if (!activeTrackingBookingId || trackingRequestActive) return;
+        trackingRequestActive = true;
+        try {
+            const data = await authenticatedRequest(
+                `${API_URL}/bookings/${encodeURIComponent(activeTrackingBookingId)}/tracking`
+            );
+            if (!window.L) throw new Error("The map library did not load. Check your internet connection and reload.");
+            renderTrackingData(data);
+        } catch (error) {
+            if (trackingSellerMarker) {
+                trackingSellerMarker.remove();
+                trackingSellerMarker = null;
+            }
+            trackingStatus.textContent = error.message || "Unable to load tracking information.";
+            trackingLastUpdated.textContent = "Last updated: —";
+        } finally {
+            trackingRequestActive = false;
+        }
+    }
+
+    function openTrackingMap(bookingId) {
+        activeTrackingBookingId = String(bookingId);
+        currentTrackingDestination = null;
+        if (trackingMap) trackingMap._hasCenteredOnOrder = false;
+        if (trackingSellerMarker) {
+            trackingSellerMarker.remove();
+            trackingSellerMarker = null;
+        }
+        if (trackingDestinationMarker) {
+            trackingDestinationMarker.remove();
+            trackingDestinationMarker = null;
+        }
+        document.getElementById("tracking-modal-title").textContent = `Track Order #${bookingId}`;
+        trackingStatus.textContent = "Loading tracking information…";
+        trackingLastUpdated.textContent = "Last updated: —";
+        showModal(trackingModal);
+
+        try {
+            if (!trackingMap) {
+                trackingMap = createLeafletMap(document.getElementById("tracking-map"));
+            }
+            window.setTimeout(() => trackingMap.invalidateSize(), 50);
+        } catch (error) {
+            trackingStatus.textContent = error.message || "Map could not be loaded.";
+        }
+
+        refreshTracking();
+        if (trackingRefreshTimer) window.clearInterval(trackingRefreshTimer);
+        trackingRefreshTimer = window.setInterval(refreshTracking, 4000);
+    }
+
+    async function saveDestinationSelection() {
+        if (!validCoordinates(draftDestination)) {
+            destinationPickerStatus.textContent = "Select a real point on the map first.";
+            return;
+        }
+
+        saveDestinationButton.disabled = true;
+        try {
+            if (destinationTargetBookingId) {
+                await authenticatedRequest(
+                    `${API_URL}/bookings/${encodeURIComponent(destinationTargetBookingId)}/destination`,
+                    {
+                        method: "POST",
+                        body: JSON.stringify({
+                            destination_latitude: draftDestination.latitude,
+                            destination_longitude: draftDestination.longitude
+                        })
+                    }
+                );
+                const bookingId = destinationTargetBookingId;
+                hideModal(destinationModal);
+                destinationTargetBookingId = null;
+                openTrackingMap(bookingId);
+                return;
+            }
+
+            window.rentalBookingDestination = {
+                latitude: draftDestination.latitude,
+                longitude: draftDestination.longitude
+            };
+            destinationSelectionStatus.textContent =
+                `Destination selected: ${draftDestination.latitude.toFixed(6)}, ${draftDestination.longitude.toFixed(6)}`;
+            destinationSelectionError.hidden = true;
+            destinationTargetBookingId = null;
+            hideModal(destinationModal);
+        } catch (error) {
+            destinationPickerStatus.textContent = error.message || "Could not save destination.";
+            saveDestinationButton.disabled = false;
+        }
+    }
+
+    document.getElementById("choose-destination-btn").addEventListener("click", () => {
+        destinationSelectionError.hidden = true;
+        openDestinationPicker(null, window.rentalBookingDestination);
+    });
+    document.getElementById("cancel-destination-picker").addEventListener("click", () => {
+        hideModal(destinationModal);
+        destinationTargetBookingId = null;
+    });
+    useCurrentLocationButton.addEventListener("click", selectCurrentLocation);
+    saveDestinationButton.addEventListener("click", saveDestinationSelection);
+    document.getElementById("close-tracking-modal").addEventListener("click", closeTrackingMap);
+    setTrackingDestinationButton.addEventListener("click", () => {
+        const bookingId = activeTrackingBookingId;
+        if (!bookingId) return;
+        closeTrackingMap();
+        openDestinationPicker(bookingId, currentTrackingDestination);
+    });
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    async function loadBookings() {
+        if (!token) {
+            container.innerHTML = "<p>Please log in to view your bookings.</p>";
+            return;
+        }
+
+        container.innerHTML = "<p>Loading bookings...</p>";
+
+        try {
+            const response = await fetch(`${API_URL}/bookings/my-bookings`, {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            });
+
+            const bookings = await response.json();
+
+            if (!response.ok) {
+                throw new Error(bookings.message || "Unable to load bookings");
+            }
+
+            if (!Array.isArray(bookings) || bookings.length === 0) {
+                container.innerHTML = `
+                    <p class="text-gray-500">No rental bookings found.</p>
+                `;
+                return;
+            }
+
+            container.innerHTML = bookings.map(booking => `
+                <div class="rounded-lg border border-gray-300 dark:border-gray-700 p-4">
+                    <img src="${escapeHTML(window.RENTAL_TOOLS_IMAGE_URL(booking.image_url))}"
+                        alt="${escapeHTML(booking.tool_name || booking.name || "Rental Tool")}"
+                        class="w-full h-40 rounded object-cover mb-3">
+                    <h3 class="font-bold text-lg">
+                        ${escapeHTML(booking.tool_name || booking.name || "Rental Tool")}
+                    </h3>
+
+                    <p class="text-sm mt-2">
+                        Booking ID: ${booking.booking_id}
+                    </p>
+
+                    <p class="text-sm mt-1">
+                        Start: ${new Date(booking.start_at).toLocaleString()}
+                    </p>
+
+                    <p class="text-sm mt-1">
+                        End: ${new Date(booking.end_at).toLocaleString()}
+                    </p>
+
+                    <p class="font-semibold mt-3">
+                        Total: ₹${Number(booking.total_amount).toFixed(2)}
+                    </p>
+
+                    <span class="inline-block mt-2 px-3 py-1 rounded bg-gray-200 text-gray-800 text-sm">
+                        ${escapeHTML(booking.status)}
+                    </span>
+                    <button type="button" data-track-order="${escapeHTML(booking.booking_id)}"
+                        class="block mt-4 px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-white font-semibold hover:opacity-90">
+                        Track Order
+                    </button>
+                    ${booking.status === "pending" ? `
+                    <button type="button" data-cancel-booking="${escapeHTML(booking.booking_id)}"
+                        class="mt-2 px-4 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-semibold hover:bg-light-surface-container-low">
+                        Cancel pending booking
+                    </button>` : ""}
+                </div>
+            `).join("");
+
+        } catch (error) {
+            container.textContent = error.message || "Unable to load bookings.";
+        }
+    }
+
+    container.addEventListener("click", async event => {
+        const trackButton = event.target.closest("[data-track-order]");
+        if (trackButton) {
+            openTrackingMap(trackButton.dataset.trackOrder);
+            return;
+        }
+
+        const cancelButton = event.target.closest("[data-cancel-booking]");
+        if (!cancelButton || !window.confirm("Cancel this pending booking?")) return;
+
+        const bookingId = cancelButton.dataset.cancelBooking;
+        const actionStatus = document.getElementById("booking-action-status");
+        cancelButton.disabled = true;
+        actionStatus.hidden = false;
+        actionStatus.textContent = "Cancelling booking…";
+        try {
+            const result = await authenticatedRequest(
+                `${API_URL}/bookings/${encodeURIComponent(bookingId)}/cancel`,
+                { method: "POST" }
+            );
+            actionStatus.textContent = result.message || "Booking cancelled.";
+            await loadBookings();
+        } catch (error) {
+            actionStatus.textContent = error.message || "Could not cancel booking.";
+            cancelButton.disabled = false;
+        }
+    });
+
+    document.getElementById("refresh-bookings")
+        .addEventListener("click", loadBookings);
+    document.addEventListener("rental-bookings-updated", loadBookings);
+
+    await loadBookings();
+});
+</script>
+
+</body></html>

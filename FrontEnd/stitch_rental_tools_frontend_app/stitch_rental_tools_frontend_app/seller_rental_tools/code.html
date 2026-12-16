@@ -1,0 +1,1181 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../runtime-config.js"></script>
+  <title>Seller — Rental Tools</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cobalt-brand': '#0077CC',
+        'sky-gear': '#ADE1FD',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#005EA3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0077CC',
+        'light-on-primary-container': '#FDFCFF',
+        'light-secondary': '#2E657C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ADE1FD',
+        'light-on-secondary-container': '#003547',
+        'light-tertiary': '#00628D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007CB1',
+        'light-on-tertiary-container': '#FCFCFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#E3EEFE',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#E3EEFE',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F0F6FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#DCE3F0',
+        'light-on-surface-variant': '#404752',
+        'light-outline': '#717783',
+        'light-outline-variant': '#C0C7D3',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#A1C9FF',
+        'dark-primary': '#A1C9FF',
+        'dark-on-primary': '#00325A',
+        'dark-primary-container': '#0077CC',
+        'dark-on-primary-container': '#FDFCFF',
+        'dark-secondary': '#99CEE9',
+        'dark-on-secondary': '#003547',
+        'dark-secondary-container': '#124F66',
+        'dark-on-secondary-container': '#8BC0DA',
+        'dark-tertiary': '#89CEFF',
+        'dark-on-tertiary': '#00344D',
+        'dark-tertiary-container': '#007CB1',
+        'dark-on-tertiary-container': '#FCFCFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#061A33',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#061A33',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#404752',
+        'dark-on-surface-variant': '#C0C7D3',
+        'dark-outline': '#8A919D',
+        'dark-outline-variant': '#404752',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#0061A7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Tilt Neon"', 'sans-serif'],
+        'headline': ['"Tilt Neon"', 'sans-serif'],
+        'title': ['"Cabin"', 'sans-serif'],
+        'body': ['"Cabin"', 'sans-serif'],
+        'label': ['"Cabin"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'pin-select': '180ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'pin-select': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'pin-select': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Tilt+Neon&amp;family=Cabin:wght@400;600;700&amp;family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes appEnter {
+      from { opacity: 0.35; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes popBump {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+    .animate-app-enter { animation: appEnter 0.28s cubic-bezier(0.2, 0, 0, 1) both; }
+    .animate-card-1 { animation: appEnter 0.28s cubic-bezier(0.2, 0, 0, 1) 0.02s both; }
+    .animate-card-2 { animation: appEnter 0.28s cubic-bezier(0.2, 0, 0, 1) 0.04s both; }
+    .animate-card-3 { animation: appEnter 0.28s cubic-bezier(0.2, 0, 0, 1) 0.06s both; }
+    .animate-pop { animation: popBump 0.28s cubic-bezier(0.2, 0, 0, 1); }
+    #mouse-glow {
+      background: radial-gradient(540px circle at var(--mx, 50%) var(--my, 25%), rgba(0, 119, 204, 0.14), transparent 65%);
+    }
+    .dark #mouse-glow {
+      background: radial-gradient(540px circle at var(--mx, 50%) var(--my, 25%), rgba(161, 201, 255, 0.13), transparent 65%);
+    }
+    .interactive-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms ease, border-color 150ms ease;
+    }
+    .interactive-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 220ms ease;
+      background: radial-gradient(300px circle at var(--card-x, 50%) var(--card-y, 50%), rgba(0, 119, 204, 0.10), transparent 70%);
+    }
+    .interactive-card:hover::before { opacity: 1; }
+    .interactive-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px -8px rgba(11, 28, 48, 0.12);
+    }
+    @media (pointer: coarse), (prefers-reduced-motion: reduce) {
+      #cursor-ring, #mouse-glow { display: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-app-enter, .animate-card-1, .animate-card-2, .animate-card-3 { animation: none !important; }
+      .interactive-card:hover { transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-[1024px] flex flex-col transition-colors duration-state-change ease-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Ambient Mouse Tracker Glow & Custom Cursor Ring -->
+  <div id="mouse-glow" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0"></div>
+  <div id="cursor-ring" aria-hidden="true" class="pointer-events-none fixed top-0 left-0 z-50 w-7 h-7 rounded-full border-2 border-light-primary/60 dark:border-dark-primary/60 -translate-x-1/2 -translate-y-1/2 opacity-0 transition-[width,height,background-color,border-color,opacity] duration-150 ease-out"></div>
+
+  <!-- Shared App Shell Header -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="../home_rental_tools/code.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxtD4MyKk_Z5IO4dbec_ux7b84aF36eylM2-P-UxN2tcB5_HipQWV7cFLWma3_8rDInv2HJXsrDIDoMQtXQ7s7U1bCi8QCtEICXfSlBYGFRYRd2ZtxNRphqU2voluo50rEm9AuRUNFk6eH1amlvf-Mwjo98ELKZOVZUB1tkrkhE_gjtuayO0efEMvciMSj8O1hyofMAeI9eOhFQES4mwvM6N38O4eR2w4mjlafXSzEghiUjqn9QLzg4w" alt="Rental Tools logo" class="w-9 h-9 rounded object-contain shrink-0">
+        <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Rental Tools</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+        <a href="../home_rental_tools/code.html" class="px-3.5 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change">Home</a>
+        <a href="../seller_rental_tools/code.html" aria-current="page" class="px-3.5 py-2 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-body text-label-lg font-semibold transition-colors duration-state-change ease-state-change">Seller</a>
+        <a href="../buyer_rental_tools/code.html" class="px-3.5 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change">Buyer</a>
+        <a href="../profile_rental_tools/code.html" class="px-3.5 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change">Profile</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <select id="lang-select" aria-label="Select language" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface px-2 py-1 font-mono text-mono-sm cursor-pointer">
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+          <option value="fr">FR</option>
+          <option value="hi">HI</option>
+        </select>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface flex items-center justify-center hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <a href="../buyer_rental_tools/code.html" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_cart</span>
+          <span class="font-mono text-label-sm tabular-nums">1</span>
+        </a>
+
+        <a href="../profile_rental_tools/code.html" class="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBz2cjvgRNhJVQulLsMugeLu8JFX8gyzRm-kcoFCOMzwNlOuWRDB7uaXFIjE4LqaUeQKLu5kQkWr0CeAU5CUGgQUa3SzfXP2_n2XliwBQWHaTRFEKpzHTMsgxR5hTNWeEWrw9AfIcJ9iDflJjd0Ll3N3nYYHZTG7ZmJaYW0ULLUqxMFTUijcORAcJGegLBlTAcArXwdezdLkIjWqJ7Ep2ZY7HvHZg4BvHLds2GL3dIjt-uMczse" alt="Marcus Vance" class="w-7 h-7 rounded-full object-cover">
+          <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface hidden lg:inline">Marcus Vance</span>
+        </a>
+      </div>
+    </div>
+
+    <nav aria-label="Mobile navigation" class="md:hidden border-t border-light-outline-variant dark:border-dark-outline-variant px-4 py-2 flex items-center justify-between gap-1 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <a href="../home_rental_tools/code.html" class="flex-1 text-center py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md">Home</a>
+      <a href="../seller_rental_tools/code.html" aria-current="page" class="flex-1 text-center py-1.5 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-body text-label-md font-semibold">Seller</a>
+      <a href="../buyer_rental_tools/code.html" class="flex-1 text-center py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md">Buyer</a>
+      <a href="../profile_rental_tools/code.html" class="flex-1 text-center py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md">Profile</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 w-full max-w-[1280px] mx-auto px-4 md:px-6 py-6 md:py-8 flex flex-col gap-6">
+
+    <!-- Page Heading & Fleet Metrics -->
+    <section class="flex flex-col gap-4">
+      <div>
+        <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface">Seller Tool Listing &amp; Pricing</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-balance">
+          List tools for rent or sale, manage available quantities and prices, and keep your inventory up to date.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch">
+        <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-4 flex items-center justify-between">
+          <div>
+            <p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Rental Listings</p>
+            <p id="rent-listing-count" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">—</p>
+          </div>
+          <span class="w-10 h-10 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+          </span>
+        </div>
+
+        <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-4 flex items-center justify-between">
+          <div>
+            <p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Listed Fleet</p>
+            <p id="fleet-count" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">—</p>
+          </div>
+          <span class="w-10 h-10 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">handyman</span>
+          </span>
+        </div>
+
+        <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-4 flex items-center justify-between">
+          <div>
+            <p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Sale Listings</p>
+            <p id="sale-listing-count" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">—</p>
+          </div>
+          <span class="w-10 h-10 rounded bg-light-surface-container-low dark:bg-dark-surface-container text-light-primary dark:text-dark-primary flex items-center justify-center border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sell</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-Column Seller Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left: Tool Listing Form -->
+      <section class="lg:col-span-5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
+        <header>
+          <h2 id="seller-form-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">List Tool with Photo</h2>
+          <p id="seller-form-description" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Add a tool for rent, sale, or both.</p>
+        </header>
+
+        <form id="seller-list-form" class="flex flex-col gap-4">
+          <!-- Photo Upload Dropzone -->
+          <div class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Tool photo</span>
+            <label for="input-tool-photo" class="rounded-md border border-dashed border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container p-4 flex flex-col items-center justify-center gap-2 text-center hover:border-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <img id="photo-preview" src alt="Uploaded tool preview" hidden class="w-full h-36 object-cover rounded border border-light-outline-variant">
+              <div id="photo-placeholder" class="flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-[28px] text-light-primary dark:text-dark-primary" aria-hidden="true">add_a_photo</span>
+                <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Choose a tool photo preview</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">JPG, PNG or WEBP</span>
+              </div>
+              <input id="input-tool-photo" type="file" accept="image/jpeg,image/png,image/webp" class="hidden">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Public image URL (optional)</span>
+              <input id="input-tool-image-url" type="url" maxlength="2048" placeholder="https://example.com/tool-photo.jpg" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Uploaded JPG, PNG, or WEBP photos are saved with the listing (up to 1 MB).</span>
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Tool model name</span>
+            <input id="input-tool-name" type="text" required placeholder="e.g. Milwaukee M18 Cable Cutter" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Category</span>
+              <select id="input-tool-cat" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
+                <option value="Electrical">Electrical</option>
+                <option value="Power Drills">Power Drills</option>
+                <option value="Saws">Saws</option>
+                <option value="Testing">Testing</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Listing type</span>
+              <select id="input-listing-type" required class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
+                <option value="rent">Rent</option>
+                <option value="sale">Sale</option>
+                <option value="both">Rent &amp; Sale</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label id="rental-rate-field" class="flex flex-col gap-1.5">
+              <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Rental price per hour (₹)</span>
+              <input id="input-tool-rate" type="number" min="0.01" step="0.01" value="350" required class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
+            </label>
+            <label id="sale-price-field" class="flex flex-col gap-1.5">
+              <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Sale price per item (₹)</span>
+              <input id="input-sale-price" type="number" min="0.01" step="0.01" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Available quantity</span>
+            <input id="input-tool-quantity" type="number" min="1" step="1" value="1" required class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3.5 py-2 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
+          </label>
+
+          <!-- Quick Hourly Rate Presets -->
+          <div id="rental-rate-presets" class="flex flex-wrap items-center gap-2">
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Quick rate:</span>
+            <button type="button" data-rate="250" class="rate-preset px-2.5 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm hover:bg-light-primary-container hover:text-light-on-primary-container cursor-pointer">₹250/hr</button>
+            <button type="button" data-rate="350" class="rate-preset px-2.5 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm hover:bg-light-primary-container hover:text-light-on-primary-container cursor-pointer">₹350/hr</button>
+            <button type="button" data-rate="500" class="rate-preset px-2.5 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm hover:bg-light-primary-container hover:text-light-on-primary-container cursor-pointer">₹500/hr</button>
+          </div>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-body font-bold hover:opacity-90 active:scale-[0.98] transition-transform duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span id="seller-form-submit-label">Publish Tool Listing</span>
+          </button>
+          <button id="cancel-edit-btn" type="button" hidden class="w-full px-5 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body font-semibold hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high cursor-pointer">
+            Cancel edit
+          </button>
+        </form>
+      </section>
+
+      <!-- Right: Seller Inventory -->
+      <section class="lg:col-span-7 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Your Listed Tools</h2>
+          <button id="refresh-listings-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-label-md font-semibold hover:bg-light-primary-container hover:text-light-on-primary-container cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+            Refresh
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span id="inventory-status" role="status" aria-live="polite" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></span>
+          <label class="flex items-center gap-2 font-body text-label-md text-light-on-surface dark:text-dark-on-surface">
+            Filter
+            <select id="seller-listing-filter" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3 py-1.5 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              <option value="all">All listings</option>
+              <option value="rent">Rent</option>
+              <option value="sale">Sale</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="seller-inventory-list" class="flex flex-col gap-3">
+          <template>
+          <!-- Item 1 -->
+          <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-light-surface-container-lowest dark:bg-dark-surface-container">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAKuhkYRT2osck_nCNf-UFnMCCJhnApp0ZMswyQKZf7rZFhkQn1ybk-0FVADpMlR7tFq4dzTxG1h6Z-8OJCYTkjMU_arv1hQbcpujmxB9-Rm8feERe83CCOKiUXHKpczRXM3n5e-xXjYMHqY_gWbx1ZNowfY7zOZqEbQhA4gXTUrajvbD8BDxjNMPZaVYx3iJjGf7M5inrckpTyd5Spl2AbEdD7CovQXVuNj4QfWqgmkLeN0BkmToq1Lw" alt="18V Brushless Hammer Drill" class="w-16 h-16 rounded object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">RT-4092</span>
+                  <span class="status-pill px-2 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-sm">In Transit</span>
+                </div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface truncate">18V Brushless Hammer Drill</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">₹350/hr · Bayview Depot</p>
+              </div>
+            </div>
+            <button type="button" class="dispatch-step-btn shrink-0 px-3.5 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-label-md font-semibold hover:bg-light-primary-container hover:text-light-on-primary-container active:scale-[0.98] transition-transform duration-state-change ease-state-change cursor-pointer">
+              Advance Status
+            </button>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-light-surface-container-lowest dark:bg-dark-surface-container">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDo3ek_PcIjRSlzdsfGLVTtId-tj6V8ttBVx_Mv5Y_f0vxGmYOzSogYvDJ_2MlyDuvHp58AN_aOS3J4YRF_DZzZo6C2pxdKr9Lo1SlZnBLo6e0uYnIEBoVnsL43hG_sU9Kcv_5KtcoZ1tQPN86WNkLYB6HXg8wmLjwtmRSlckYafODlvEDyXqJ_klHVbTVltCs0jwdct7wUGx-NulRuEU8fIRus5E-7gnCjeHeZf-eb6kbdPzL87RE0" alt="Fluke 87V Multimeter" class="w-16 h-16 rounded object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">RT-2084</span>
+                  <span class="status-pill px-2 py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-body text-label-sm">Ready</span>
+                </div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface truncate">Fluke 87V True-RMS Multimeter</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">₹280/hr · Mission Workshop</p>
+              </div>
+            </div>
+            <button type="button" class="dispatch-step-btn shrink-0 px-3.5 py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md font-semibold hover:opacity-90 active:scale-[0.98] transition-transform duration-state-change ease-state-change cursor-pointer">
+              Dispatch Tool
+            </button>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-light-surface-container-lowest dark:bg-dark-surface-container">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGaRaAPOT8WUNEZjCm6nrGa6NEdXNgbAe7b0gJR0OyYALy5BqcicM8ITKw9REkgROHMKweOcuxcwdoOsjo0XSgi7qRRLXpiKe_X4xQm7ysb2sYVZg8AMwCE55sSodlWgaXHCf6fWuqUYhtk9atschcOJ2ul70CQaqa0V_BU4Dea1UQMn3xMuWH_JKxdfrA2iXbSwmAy98nnpMrU0uXk8JCX5VcQjW3aIOotCTuKiiEguutC8WP3DKWBjM" alt="Portable 100MHz Oscilloscope" class="w-16 h-16 rounded object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">RT-5109</span>
+                  <span class="status-pill px-2 py-0.5 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm">Inspected</span>
+                </div>
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface truncate">Portable 100MHz Oscilloscope</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">₹320/hr · SoMa Grid</p>
+              </div>
+            </div>
+            <button type="button" class="dispatch-step-btn shrink-0 px-3.5 py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md font-semibold hover:opacity-90 active:scale-[0.98] transition-transform duration-state-change ease-state-change cursor-pointer">
+              Dispatch Tool
+            </button>
+          </div>
+          </template>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Loading your listings…</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
+      <header>
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Live Order Location Sharing</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Share your actual GPS location with the buyer for one of your active bookings.</p>
+      </header>
+      <div class="flex flex-col sm:flex-row sm:items-end gap-3">
+        <label class="flex flex-col gap-1.5 flex-1">
+          <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Active booking</span>
+          <select id="seller-tracking-booking" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+            <option value="">Loading active bookings...</option>
+          </select>
+        </label>
+        <button id="refresh-seller-bookings-btn" type="button" class="px-4 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-md font-semibold hover:bg-light-primary-container hover:text-light-on-primary-container cursor-pointer">
+          Refresh bookings
+        </button>
+      </div>
+      <p id="seller-tracking-status" role="status" aria-live="polite" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Choose an active booking to start location sharing.</p>
+      <div class="flex flex-wrap gap-2">
+        <button id="start-location-sharing-btn" type="button" disabled class="px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md font-semibold disabled:opacity-50 cursor-pointer">
+          Start Location Sharing
+        </button>
+        <button id="stop-location-sharing-btn" type="button" hidden class="px-4 py-2 rounded border border-red-300 dark:border-red-700 text-red-700 dark:text-red-300 font-body text-label-md font-semibold hover:bg-red-50 dark:hover:bg-red-950 cursor-pointer">
+          Stop Location Sharing
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared App Shell Footer -->
+  <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low py-6 px-4 md:px-6 mt-auto">
+    <div class="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rental Tools · Peer-to-peer electrical &amp; workshop equipment dispatch</p>
+      <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Insured up to ₹4,00,000</p>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="45494ed5a5f84083===../../images/tool_circular_saw.jpg|||45494ed5a5f84083===../../images/tool_circular_saw.jpg">
+    (function () {
+      const API_ROOT = window.RENTAL_TOOLS_API_BASE;
+      const API_URL = `${API_ROOT}/tools`;
+      const form = document.getElementById('seller-list-form');
+      const list = document.getElementById('seller-inventory-list');
+      const fleetCount = document.getElementById('fleet-count');
+      const rentListingCount = document.getElementById('rent-listing-count');
+      const saleListingCount = document.getElementById('sale-listing-count');
+      const inventoryStatus = document.getElementById('inventory-status');
+      const listingFilter = document.getElementById('seller-listing-filter');
+      const refreshButton = document.getElementById('refresh-listings-btn');
+      const photoInput = document.getElementById('input-tool-photo');
+      const photoPreview = document.getElementById('photo-preview');
+      const photoPlaceholder = document.getElementById('photo-placeholder');
+      const imageUrlInput = document.getElementById('input-tool-image-url');
+      const rateInput = document.getElementById('input-tool-rate');
+      const salePriceInput = document.getElementById('input-sale-price');
+      const quantityInput = document.getElementById('input-tool-quantity');
+      const listingTypeInput = document.getElementById('input-listing-type');
+      const rentalRateField = document.getElementById('rental-rate-field');
+      const salePriceField = document.getElementById('sale-price-field');
+      const ratePresets = document.getElementById('rental-rate-presets');
+      const submitLabel = document.getElementById('seller-form-submit-label');
+      const formTitle = document.getElementById('seller-form-title');
+      const formDescription = document.getElementById('seller-form-description');
+      const cancelEditButton = document.getElementById('cancel-edit-btn');
+      const sellerBookingSelect = document.getElementById('seller-tracking-booking');
+      const sellerTrackingStatus = document.getElementById('seller-tracking-status');
+      const startLocationSharingButton = document.getElementById('start-location-sharing-btn');
+      const stopLocationSharingButton = document.getElementById('stop-location-sharing-btn');
+      const refreshSellerBookingsButton = document.getElementById('refresh-seller-bookings-btn');
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      let uploadedSrc = '';
+      let existingImageUrl = null;
+      let listings = [];
+      let editingId = null;
+      let locationSharingActive = false;
+      let activeShareBookingId = null;
+      let locationShareTimer = null;
+      let locationRequestActive = false;
+
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        try { localStorage.setItem('rt-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      }
+      try { if (localStorage.getItem('rt-theme') === 'dark') applyTheme(true); } catch (e) {}
+      themeToggle.addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark')));
+
+      function setInventoryStatus(message, isError) {
+        inventoryStatus.textContent = message;
+        inventoryStatus.classList.toggle('text-red-600', Boolean(isError));
+        inventoryStatus.classList.toggle('dark:text-red-400', Boolean(isError));
+      }
+
+      function updatePriceFields() {
+        const type = listingTypeInput.value;
+        const needsRent = type === 'rent' || type === 'both';
+        const needsSale = type === 'sale' || type === 'both';
+        rentalRateField.hidden = !needsRent;
+        ratePresets.hidden = !needsRent;
+        rateInput.required = needsRent;
+        salePriceField.hidden = !needsSale;
+        salePriceInput.required = needsSale;
+      }
+
+      listingTypeInput.addEventListener('change', updatePriceFields);
+      updatePriceFields();
+
+      function restoreSavedPhotoPreview() {
+        if (uploadedSrc.startsWith('blob:')) URL.revokeObjectURL(uploadedSrc);
+        uploadedSrc = existingImageUrl ? escapeImageUrl(existingImageUrl) : '';
+        if (uploadedSrc) {
+          photoPreview.src = uploadedSrc;
+          photoPreview.hidden = false;
+          photoPlaceholder.hidden = true;
+        } else {
+          photoPreview.removeAttribute('src');
+          photoPreview.hidden = true;
+          photoPlaceholder.hidden = false;
+        }
+      }
+
+      photoInput.addEventListener('change', (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+          photoInput.value = '';
+          restoreSavedPhotoPreview();
+          setInventoryStatus('Choose a JPG, JPEG, PNG, or WEBP image.', true);
+          return;
+        }
+        if (file.size > 1024 * 1024) {
+          photoInput.value = '';
+          restoreSavedPhotoPreview();
+          setInventoryStatus('Choose an image no larger than 1 MB.', true);
+          return;
+        }
+        if (uploadedSrc.startsWith('blob:')) URL.revokeObjectURL(uploadedSrc);
+        uploadedSrc = URL.createObjectURL(file);
+        photoPreview.src = uploadedSrc;
+        photoPreview.hidden = false;
+        photoPlaceholder.hidden = true;
+      });
+
+      document.querySelectorAll('.rate-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          rateInput.value = btn.dataset.rate;
+        });
+      });
+
+      function escapeImageUrl(value) {
+        const url = typeof value === 'string' ? value.trim() : '';
+        return url ? window.RENTAL_TOOLS_IMAGE_URL(url) : '';
+      }
+
+      function formatRupees(value) {
+        const amount = Number(value);
+        return Number.isFinite(amount)
+          ? `₹${amount.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`
+          : '—';
+      }
+
+      function getListingType(listing) {
+        return ['rent', 'sale', 'both'].includes(listing.listing_type)
+          ? listing.listing_type
+          : 'rent';
+      }
+
+      function apiRequest(path, options) {
+        const token = localStorage.getItem('token');
+        if (!token) {
+          throw new Error('Please sign in with a seller account to manage listings.');
+        }
+
+        const requestOptions = options || {};
+        const headers = {
+          ...(requestOptions.headers || {}),
+          Authorization: `Bearer ${token}`
+        };
+        if (requestOptions.body && !(requestOptions.body instanceof FormData)) {
+          headers['Content-Type'] = 'application/json';
+        }
+
+        return fetch(`${API_URL}${path}`, { ...requestOptions, headers }).then(async response => {
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            throw new Error(result.message || `Request failed (${response.status}).`);
+          }
+          return result;
+        });
+      }
+
+      async function verifyImageUploadBackend() {
+        if (location.protocol === 'file:') {
+          throw new Error(
+            'Open the app through http://localhost:5500 (not a file:// page) before uploading. Then restart the updated backend.'
+          );
+        }
+
+        const healthUrl = API_ROOT.startsWith('/')
+          ? '/health'
+          : `${API_ROOT.replace(/\/api\/?$/, '')}/health`;
+        let response;
+        try {
+          response = await fetch(healthUrl, { cache: 'no-store' });
+        } catch {
+          throw new Error(
+            'Cannot reach the image-upload backend. Start the updated backend and open the app through http://localhost:5500.'
+          );
+        }
+
+        if (response.status === 404) {
+          throw new Error(
+            'The backend on this address is outdated and does not support image uploads. Restart the updated BackEnd server, then try again.'
+          );
+        }
+        if (!response.ok) {
+          throw new Error(`The backend health check failed (${response.status}); image upload is unavailable.`);
+        }
+      }
+
+      function createActionButton(label, className) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        button.className = className;
+        return button;
+      }
+
+      function createListingCard(listing) {
+        const card = document.createElement('article');
+        card.className = 'rounded border border-light-outline-variant dark:border-dark-outline-variant p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-light-surface-container-lowest dark:bg-dark-surface-container';
+
+        const details = document.createElement('div');
+        details.className = 'flex items-center gap-3 min-w-0';
+
+        const image = document.createElement('img');
+        image.src = escapeImageUrl(listing.image_url);
+        image.alt = listing.name ? `${listing.name} photo` : 'Tool photo';
+        image.className = 'w-16 h-16 rounded object-cover border border-light-outline-variant shrink-0';
+        details.appendChild(image);
+
+        const text = document.createElement('div');
+        text.className = 'min-w-0';
+        const idLine = document.createElement('div');
+        idLine.className = 'flex flex-wrap items-center gap-2';
+        const id = document.createElement('span');
+        id.className = 'font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+        id.textContent = `#${listing.tool_id}`;
+        const type = getListingType(listing);
+        const typeBadge = document.createElement('span');
+        typeBadge.className = 'px-2 py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-body text-label-sm capitalize';
+        typeBadge.textContent = type === 'both' ? 'Rent & Sale' : type;
+        idLine.append(id, typeBadge);
+
+        const name = document.createElement('p');
+        name.className = 'font-body text-title-md text-light-on-surface dark:text-dark-on-surface truncate';
+        name.textContent = listing.name || 'Unnamed tool';
+        const prices = [];
+        if ((type === 'rent' || type === 'both') && Number(listing.hourly_rate) > 0) {
+          prices.push(`${formatRupees(listing.hourly_rate)}/hr`);
+        }
+        if ((type === 'sale' || type === 'both') && Number(listing.sale_price) > 0) {
+          prices.push(`${formatRupees(listing.sale_price)}/item`);
+        }
+        const priceLine = document.createElement('p');
+        priceLine.className = 'font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums';
+        priceLine.textContent = prices.length ? prices.join(' · ') : 'Price not set';
+        const quantityLine = document.createElement('p');
+        quantityLine.className = 'font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+        const quantity = Number(listing.quantity);
+        quantityLine.textContent = `Available quantity: ${Number.isInteger(quantity) && quantity >= 0 ? quantity : '—'}`;
+        text.append(idLine, name, priceLine, quantityLine);
+        details.appendChild(text);
+
+        const actions = document.createElement('div');
+        actions.className = 'flex shrink-0 gap-2';
+        const editButton = createActionButton('Edit', 'px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-md font-semibold hover:bg-light-primary-container hover:text-light-on-primary-container cursor-pointer');
+        editButton.addEventListener('click', () => beginEdit(listing));
+        const deleteButton = createActionButton('Delete', 'px-3 py-1.5 rounded border border-red-300 dark:border-red-700 text-red-700 dark:text-red-300 font-body text-label-md font-semibold hover:bg-red-50 dark:hover:bg-red-950 cursor-pointer');
+        deleteButton.addEventListener('click', () => deleteListing(listing));
+        actions.append(editButton, deleteButton);
+        card.append(details, actions);
+        return card;
+      }
+
+      function renderListings() {
+        const filter = listingFilter.value;
+        const visibleListings = listings.filter(listing => {
+          if (filter === 'all') return true;
+          const type = getListingType(listing);
+          return type === filter || type === 'both';
+        });
+
+        list.replaceChildren();
+        if (!visibleListings.length) {
+          const emptyMessage = document.createElement('p');
+          emptyMessage.className = 'font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+          emptyMessage.textContent = listings.length
+            ? 'No listings match this filter.'
+            : 'You have not listed any tools yet.';
+          list.appendChild(emptyMessage);
+          return;
+        }
+        visibleListings.forEach(listing => list.appendChild(createListingCard(listing)));
+      }
+
+      async function loadListings(successMessage) {
+        refreshButton.disabled = true;
+        try {
+          const results = await apiRequest('/my-listings');
+          if (!Array.isArray(results)) throw new Error('The server returned an invalid listings response.');
+          listings = results;
+          fleetCount.textContent = String(listings.length);
+          rentListingCount.textContent = String(listings.filter(listing => ['rent', 'both'].includes(getListingType(listing))).length);
+          saleListingCount.textContent = String(listings.filter(listing => ['sale', 'both'].includes(getListingType(listing))).length);
+          renderListings();
+          const imageStorageUnavailable = listings.length > 0 &&
+            !Object.prototype.hasOwnProperty.call(listings[0], 'image_url');
+          setInventoryStatus(
+            imageStorageUnavailable
+              ? 'The running backend uses the old image-storage format. Restart the updated backend and upload photos again.'
+              : successMessage || `${listings.length} listing(s) loaded.`,
+            imageStorageUnavailable
+          );
+        } catch (error) {
+          setInventoryStatus(error.message || 'Could not load listings.', true);
+          if (!listings.length) {
+            list.replaceChildren();
+            const errorMessage = document.createElement('p');
+            errorMessage.className = 'font-body text-body-sm text-red-600 dark:text-red-400';
+            errorMessage.textContent = error.message || 'Could not load listings.';
+            list.appendChild(errorMessage);
+          }
+        } finally {
+          refreshButton.disabled = false;
+        }
+      }
+
+      function resetForm() {
+        form.reset();
+        editingId = null;
+        existingImageUrl = null;
+        if (uploadedSrc.startsWith('blob:')) URL.revokeObjectURL(uploadedSrc);
+        uploadedSrc = '';
+        photoInput.value = '';
+        imageUrlInput.value = '';
+        photoPreview.removeAttribute('src');
+        photoPreview.hidden = true;
+        photoPlaceholder.hidden = false;
+        formTitle.textContent = 'List Tool with Photo';
+        formDescription.textContent = 'Add a tool for rent, sale, or both.';
+        submitLabel.textContent = 'Publish Tool Listing';
+        cancelEditButton.hidden = true;
+        updatePriceFields();
+      }
+
+      function beginEdit(listing) {
+        editingId = listing.tool_id;
+        document.getElementById('input-tool-name').value = listing.name || '';
+        const categoryInput = document.getElementById('input-tool-cat');
+        const category = listing.category || '';
+        if (category && !Array.from(categoryInput.options).some(option => option.value === category)) {
+          categoryInput.add(new Option(category, category));
+        }
+        categoryInput.value = category;
+        listingTypeInput.value = getListingType(listing);
+        rateInput.value = listing.hourly_rate ?? '';
+        salePriceInput.value = listing.sale_price ?? '';
+        quantityInput.value = listing.quantity ?? 1;
+        existingImageUrl = listing.image_url || null;
+        uploadedSrc = escapeImageUrl(listing.image_url);
+        imageUrlInput.value = /^https?:\/\//i.test(listing.image_url || '') ? listing.image_url : '';
+        photoInput.value = '';
+        photoPreview.src = uploadedSrc;
+        photoPreview.hidden = !uploadedSrc;
+        photoPlaceholder.hidden = Boolean(uploadedSrc);
+        formTitle.textContent = `Edit Listing #${listing.tool_id}`;
+        formDescription.textContent = 'Update the details, prices, or available quantity.';
+        submitLabel.textContent = 'Save Changes';
+        cancelEditButton.hidden = false;
+        updatePriceFields();
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      async function deleteListing(listing) {
+        if (!window.confirm(`Delete "${listing.name || 'this listing'}"?`)) return;
+        try {
+          await apiRequest(`/${encodeURIComponent(listing.tool_id)}`, { method: 'DELETE' });
+          if (String(editingId) === String(listing.tool_id)) resetForm();
+          await loadListings('Listing deleted.');
+        } catch (error) {
+          setInventoryStatus(error.message || 'Could not delete listing.', true);
+        }
+      }
+
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+
+        const type = listingTypeInput.value;
+        const editingListing = listings.find(listing => String(listing.tool_id) === String(editingId));
+        const payload = new FormData();
+        payload.append('name', document.getElementById('input-tool-name').value.trim());
+        payload.append('category', document.getElementById('input-tool-cat').value || '');
+        payload.append('description', editingListing ? editingListing.description || '' : '');
+        payload.append('hourly_rate', String(type === 'sale' ? 0 : Number(rateInput.value)));
+        payload.append('sale_price', String(type === 'rent' ? '' : Number(salePriceInput.value)));
+        payload.append('quantity', String(Number(quantityInput.value)));
+        payload.append('listing_type', type);
+        const selectedPhoto = photoInput.files && photoInput.files[0];
+        if (selectedPhoto) {
+          payload.append('image', selectedPhoto);
+        } else {
+          payload.append('image_url', imageUrlInput.value.trim() || existingImageUrl || '');
+        }
+        const submitButton = form.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        setInventoryStatus(editingId ? 'Saving listing changes…' : 'Publishing listing…', false);
+
+        try {
+          if (selectedPhoto) await verifyImageUploadBackend();
+          if (editingId) {
+            await apiRequest(`/${encodeURIComponent(editingId)}`, {
+              method: 'PUT',
+              body: payload
+            });
+            resetForm();
+            await loadListings('Listing updated.');
+          } else {
+            await apiRequest('', {
+              method: 'POST',
+              body: payload
+            });
+            resetForm();
+            await loadListings('Listing published.');
+          }
+        } catch (error) {
+          setInventoryStatus(error.message || 'Could not save listing.', true);
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+
+      cancelEditButton.addEventListener('click', resetForm);
+      refreshButton.addEventListener('click', () => loadListings());
+      listingFilter.addEventListener('change', renderListings);
+      list.replaceChildren();
+      loadListings();
+
+      async function sellerTrackingRequest(path, options) {
+        const token = localStorage.getItem('token');
+        if (!token) throw new Error('Please log in with a seller account.');
+        const requestOptions = options || {};
+        const headers = {
+          ...(requestOptions.headers || {}),
+          Authorization: `Bearer ${token}`
+        };
+        if (requestOptions.body) headers['Content-Type'] = 'application/json';
+        const response = await fetch(`${API_ROOT}${path}`, {
+          ...requestOptions,
+          headers
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          if (response.status === 404) {
+            throw new Error('Location tracking is missing from the running backend. Restart the updated backend and try again.');
+          }
+          throw new Error(data.message || `Request failed (${response.status}).`);
+        }
+        return data;
+      }
+
+      async function loadSellerBookings() {
+        refreshSellerBookingsButton.disabled = true;
+        try {
+          const bookings = await sellerTrackingRequest('/bookings/my-seller-bookings');
+          if (!Array.isArray(bookings)) {
+            throw new Error('The server returned an invalid bookings response.');
+          }
+
+          const previousSelection = sellerBookingSelect.value;
+          sellerBookingSelect.replaceChildren(new Option('Select an active booking...', ''));
+          bookings.forEach(booking => {
+            const option = new Option(
+              `#${booking.booking_id} · ${booking.tool_name} · ${booking.status}`,
+              String(booking.booking_id)
+            );
+            sellerBookingSelect.add(option);
+          });
+          if (bookings.some(booking => String(booking.booking_id) === previousSelection)) {
+            sellerBookingSelect.value = previousSelection;
+          }
+
+          if (!bookings.length) {
+            sellerTrackingStatus.textContent = 'No active bookings are available for location sharing.';
+          } else {
+            sellerTrackingStatus.textContent = `${bookings.length} active booking(s) available.`;
+          }
+          startLocationSharingButton.disabled = !sellerBookingSelect.value || locationSharingActive;
+        } catch (error) {
+          sellerTrackingStatus.textContent = error.message || 'Could not load active bookings.';
+          startLocationSharingButton.disabled = true;
+        } finally {
+          refreshSellerBookingsButton.disabled = false;
+        }
+      }
+
+      function geolocationErrorMessage(error) {
+        if (error.code === 1) return 'Location permission was denied. Allow location access in your browser settings.';
+        if (error.code === 2) return 'Your device could not determine its current location.';
+        if (error.code === 3) return 'Getting your GPS location timed out. Check your device location settings.';
+        return 'Could not obtain your current GPS location.';
+      }
+
+      function getCurrentSellerPosition() {
+        return new Promise((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(resolve, reject, {
+            enableHighAccuracy: true,
+            maximumAge: 0,
+            timeout: 10000
+          });
+        });
+      }
+
+      function resetLocationSharingControls() {
+        locationSharingActive = false;
+        activeShareBookingId = null;
+        locationRequestActive = false;
+        if (locationShareTimer) {
+          window.clearInterval(locationShareTimer);
+          locationShareTimer = null;
+        }
+        sellerBookingSelect.disabled = false;
+        stopLocationSharingButton.hidden = true;
+        startLocationSharingButton.disabled = !sellerBookingSelect.value;
+      }
+
+      async function stopLocationSharing(showStoppedMessage) {
+        const bookingId = activeShareBookingId;
+        resetLocationSharingControls();
+        if (!bookingId) return;
+
+        try {
+          await sellerTrackingRequest(
+            `/bookings/${encodeURIComponent(bookingId)}/location`,
+            { method: 'DELETE' }
+          );
+          if (showStoppedMessage) {
+            sellerTrackingStatus.textContent = 'Location sharing stopped. Your last saved location is no longer visible to the buyer.';
+          }
+        } catch (error) {
+          sellerTrackingStatus.textContent =
+            `Sharing stopped on this device, but the server could not clear the last location: ${error.message}`;
+        }
+      }
+
+      async function sendSellerLocation() {
+        if (!locationSharingActive || locationRequestActive || !activeShareBookingId) return;
+        if (!window.isSecureContext) {
+          sellerTrackingStatus.textContent = 'GPS sharing requires HTTPS or localhost. Open the deployed app over HTTPS.';
+          await stopLocationSharing(false);
+          return;
+        }
+        if (!navigator.geolocation) {
+          sellerTrackingStatus.textContent = 'GPS is unavailable. Use HTTPS or localhost and allow location access in your browser.';
+          await stopLocationSharing(false);
+          return;
+        }
+
+        locationRequestActive = true;
+        try {
+          const position = await getCurrentSellerPosition();
+          if (!locationSharingActive) return;
+          const coordinates = position.coords;
+          if (
+            !Number.isFinite(coordinates.latitude) ||
+            !Number.isFinite(coordinates.longitude) ||
+            coordinates.latitude < -90 ||
+            coordinates.latitude > 90 ||
+            coordinates.longitude < -180 ||
+            coordinates.longitude > 180
+          ) {
+            throw new Error('The device returned invalid GPS coordinates.');
+          }
+
+          await sellerTrackingRequest(
+            `/bookings/${encodeURIComponent(activeShareBookingId)}/location`,
+            {
+              method: 'POST',
+              body: JSON.stringify({
+                latitude: coordinates.latitude,
+                longitude: coordinates.longitude
+              })
+            }
+          );
+          sellerTrackingStatus.textContent =
+            `Sharing actual GPS location for booking #${activeShareBookingId}. Last update: ${new Date().toLocaleTimeString()}.`;
+        } catch (error) {
+          if (typeof error.code === 'number') {
+            const message = geolocationErrorMessage(error);
+            sellerTrackingStatus.textContent = message;
+            await stopLocationSharing(false);
+            sellerTrackingStatus.textContent = `${message} Location sharing stopped.`;
+          } else {
+            sellerTrackingStatus.textContent = error.message || 'Could not send GPS location.';
+          }
+        } finally {
+          locationRequestActive = false;
+        }
+      }
+
+      startLocationSharingButton.addEventListener('click', async () => {
+        if (!window.isSecureContext) {
+          sellerTrackingStatus.textContent = 'GPS sharing requires HTTPS or localhost. Open the deployed app over HTTPS.';
+          return;
+        }
+        if (!navigator.geolocation) {
+          sellerTrackingStatus.textContent = 'GPS is unavailable. Use HTTPS or localhost and allow location access in your browser.';
+          return;
+        }
+        if (!sellerBookingSelect.value) {
+          sellerTrackingStatus.textContent = 'Select an active booking first.';
+          return;
+        }
+
+        activeShareBookingId = sellerBookingSelect.value;
+        locationSharingActive = true;
+        sellerBookingSelect.disabled = true;
+        startLocationSharingButton.disabled = true;
+        stopLocationSharingButton.hidden = false;
+        sellerTrackingStatus.textContent = 'Requesting your current GPS location…';
+        await sendSellerLocation();
+        if (locationSharingActive) {
+          locationShareTimer = window.setInterval(sendSellerLocation, 10000);
+        }
+      });
+
+      stopLocationSharingButton.addEventListener('click', () => stopLocationSharing(true));
+      sellerBookingSelect.addEventListener('change', () => {
+        startLocationSharingButton.disabled = !sellerBookingSelect.value || locationSharingActive;
+      });
+      refreshSellerBookingsButton.addEventListener('click', loadSellerBookings);
+      loadSellerBookings();
+
+      // Mouse tracker & interactive card spotlight
+      const mouseGlow = document.getElementById('mouse-glow');
+      const cursorRing = document.getElementById('cursor-ring');
+      let targetX = window.innerWidth / 2, targetY = window.innerHeight / 3;
+      let ringX = targetX, ringY = targetY;
+      let rafRunning = false;
+
+      document.querySelectorAll('section.rounded-md, .grid > div.rounded-md').forEach((el, idx) => {
+        el.classList.add('interactive-card', idx < 3 ? `animate-card-${idx + 1}` : 'animate-app-enter');
+      });
+
+      function tickCursor() {
+        ringX += (targetX - ringX) * 0.2;
+        ringY += (targetY - ringY) * 0.2;
+        if (cursorRing) {
+          cursorRing.style.left = ringX + 'px';
+          cursorRing.style.top = ringY + 'px';
+        }
+        if (Math.abs(targetX - ringX) > 0.2 || Math.abs(targetY - ringY) > 0.2) {
+          requestAnimationFrame(tickCursor);
+        } else {
+          rafRunning = false;
+        }
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (mouseGlow) {
+          mouseGlow.style.setProperty('--mx', e.clientX + 'px');
+          mouseGlow.style.setProperty('--my', e.clientY + 'px');
+        }
+        if (cursorRing) cursorRing.style.opacity = '1';
+        if (!rafRunning) {
+          rafRunning = true;
+          requestAnimationFrame(tickCursor);
+        }
+      }, { passive: true });
+
+      window.addEventListener('mousedown', () => { if (cursorRing) cursorRing.classList.add('scale-75'); });
+      window.addEventListener('mouseup', () => { if (cursorRing) cursorRing.classList.remove('scale-75'); });
+
+      document.querySelectorAll('a, button, select, input, label, .interactive-card').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          if (cursorRing) cursorRing.classList.add('w-11', 'h-11', 'bg-light-primary/10', 'dark:bg-dark-primary/10');
+        });
+        el.addEventListener('mouseleave', () => {
+          if (cursorRing) cursorRing.classList.remove('w-11', 'h-11', 'bg-light-primary/10', 'dark:bg-dark-primary/10');
+        });
+      });
+
+      document.querySelectorAll('.interactive-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--card-x', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--card-y', (e.clientY - rect.top) + 'px');
+        }, { passive: true });
+      });
+    })();
+  </script>
+
+
+</body></html>

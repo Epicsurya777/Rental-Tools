@@ -1,0 +1,743 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../runtime-config.js"></script>
+  <title>Profile — Rental Tools</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cobalt-brand': '#0077CC',
+        'sky-gear': '#ADE1FD',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#005EA3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0077CC',
+        'light-on-primary-container': '#FDFCFF',
+        'light-secondary': '#2E657C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ADE1FD',
+        'light-on-secondary-container': '#003547',
+        'light-tertiary': '#00628D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007CB1',
+        'light-on-tertiary-container': '#FCFCFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#E3EEFE',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#E3EEFE',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F0F6FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#DCE3F0',
+        'light-on-surface-variant': '#404752',
+        'light-outline': '#717783',
+        'light-outline-variant': '#C0C7D3',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#A1C9FF',
+        'dark-primary': '#A1C9FF',
+        'dark-on-primary': '#00325A',
+        'dark-primary-container': '#0077CC',
+        'dark-on-primary-container': '#FDFCFF',
+        'dark-secondary': '#99CEE9',
+        'dark-on-secondary': '#003547',
+        'dark-secondary-container': '#124F66',
+        'dark-on-secondary-container': '#8BC0DA',
+        'dark-tertiary': '#89CEFF',
+        'dark-on-tertiary': '#00344D',
+        'dark-tertiary-container': '#007CB1',
+        'dark-on-tertiary-container': '#FCFCFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#061A33',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#061A33',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#404752',
+        'dark-on-surface-variant': '#C0C7D3',
+        'dark-outline': '#8A919D',
+        'dark-outline-variant': '#404752',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#0061A7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Tilt Neon"', 'sans-serif'],
+        'headline': ['"Tilt Neon"', 'sans-serif'],
+        'title': ['"Cabin"', 'sans-serif'],
+        'body': ['"Cabin"', 'sans-serif'],
+        'label': ['"Cabin"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'pin-select': '180ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'pin-select': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'pin-select': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Tilt+Neon&amp;family=Cabin:wght@400;600;700&amp;family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes appEnter {
+      from { opacity: 0.35; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-app-enter { animation: appEnter 0.28s cubic-bezier(0.2, 0, 0, 1) both; }
+    .animate-card-1 { animation: appEnter 0.28s cubic-bezier(0.2, 0, 0, 1) 0.02s both; }
+    .animate-card-2 { animation: appEnter 0.28s cubic-bezier(0.2, 0, 0, 1) 0.04s both; }
+    #mouse-glow {
+      background: radial-gradient(540px circle at var(--mx, 50%) var(--my, 25%), rgba(0, 119, 204, 0.14), transparent 65%);
+    }
+    .dark #mouse-glow {
+      background: radial-gradient(540px circle at var(--mx, 50%) var(--my, 25%), rgba(161, 201, 255, 0.13), transparent 65%);
+    }
+    .interactive-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms ease, border-color 150ms ease;
+    }
+    .interactive-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 220ms ease;
+      background: radial-gradient(300px circle at var(--card-x, 50%) var(--card-y, 50%), rgba(0, 119, 204, 0.10), transparent 70%);
+    }
+    .interactive-card:hover::before { opacity: 1; }
+    .interactive-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -8px rgba(11, 28, 48, 0.12);
+    }
+    @media (pointer: coarse), (prefers-reduced-motion: reduce) {
+      #cursor-ring, #mouse-glow { display: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-app-enter, .animate-card-1, .animate-card-2 { animation: none !important; }
+      .interactive-card:hover { transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-[1024px] flex flex-col transition-colors duration-state-change ease-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Ambient Mouse Tracker Glow & Custom Cursor Ring -->
+  <div id="mouse-glow" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0"></div>
+  <div id="cursor-ring" aria-hidden="true" class="pointer-events-none fixed top-0 left-0 z-50 w-7 h-7 rounded-full border-2 border-light-primary/60 dark:border-dark-primary/60 -translate-x-1/2 -translate-y-1/2 opacity-0 transition-[width,height,background-color,border-color,opacity] duration-150 ease-out"></div>
+
+  <!-- Shared App Shell Header -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="../home_rental_tools/code.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxtD4MyKk_Z5IO4dbec_ux7b84aF36eylM2-P-UxN2tcB5_HipQWV7cFLWma3_8rDInv2HJXsrDIDoMQtXQ7s7U1bCi8QCtEICXfSlBYGFRYRd2ZtxNRphqU2voluo50rEm9AuRUNFk6eH1amlvf-Mwjo98ELKZOVZUB1tkrkhE_gjtuayO0efEMvciMSj8O1hyofMAeI9eOhFQES4mwvM6N38O4eR2w4mjlafXSzEghiUjqn9QLzg4w" alt="Rental Tools logo" class="w-9 h-9 rounded object-contain shrink-0">
+        <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Rental Tools</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+        <a href="../home_rental_tools/code.html" class="px-3.5 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change">Home</a>
+        <a href="../seller_rental_tools/code.html" class="px-3.5 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change">Seller</a>
+        <a href="../buyer_rental_tools/code.html" class="px-3.5 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change">Buyer</a>
+        <a href="../profile_rental_tools/code.html" aria-current="page" class="px-3.5 py-2 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-body text-label-lg font-semibold transition-colors duration-state-change ease-state-change">Profile</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <select id="lang-select" aria-label="Select language" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface px-2 py-1 font-mono text-mono-sm cursor-pointer">
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+          <option value="fr">FR</option>
+          <option value="hi">HI</option>
+        </select>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface flex items-center justify-center hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <a href="../buyer_rental_tools/code.html" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_cart</span>
+        </a>
+
+        <a href="../profile_rental_tools/code.html" class="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_circle</span>
+          <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface hidden lg:inline">Account</span>
+        </a>
+      </div>
+    </div>
+
+    <nav aria-label="Mobile navigation" class="md:hidden border-t border-light-outline-variant dark:border-dark-outline-variant px-4 py-2 flex items-center justify-between gap-1 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <a href="../home_rental_tools/code.html" class="flex-1 text-center py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md">Home</a>
+      <a href="../seller_rental_tools/code.html" class="flex-1 text-center py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md">Seller</a>
+      <a href="../buyer_rental_tools/code.html" class="flex-1 text-center py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md">Buyer</a>
+      <a href="../profile_rental_tools/code.html" aria-current="page" class="flex-1 text-center py-1.5 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-body text-label-md font-semibold">Profile</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 w-full max-w-[1280px] mx-auto px-4 md:px-6 py-6 md:py-8 flex flex-col gap-6">
+
+    <!-- Identity Banner -->
+    <section class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <span class="material-symbols-outlined text-[56px] text-light-on-surface-variant" aria-hidden="true">account_circle</span>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 id="profile-name-display" data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">My Profile</h1>
+              <span id="profile-role-display" class="px-2.5 py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-body text-label-sm font-semibold">Account</span>
+            </div>
+            <p id="profile-meta-display" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Loading account details…</p>
+            <p id="profile-status" role="status" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="toggle-edit-profile" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-md font-semibold hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high active:scale-[0.98] transition-transform duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+            <span data-i18n="edit_profile">Edit Profile</span>
+          </button>
+          <a href="../seller_rental_tools/code.html" data-i18n="manage_fleet" class="px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md font-semibold hover:opacity-90 active:scale-[0.98] transition-transform duration-state-change ease-state-change">Manage Fleet</a>
+          <a id="sign-out-link" href="../sign_in_rental_tools/code.html" data-i18n="sign_out" class="px-4 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-md font-semibold hover:bg-light-surface-container-low">Sign Out</a>
+        </div>
+      </div>
+
+      <!-- Inline Edit Profile Panel -->
+      <form id="edit-profile-form" hidden class="pt-4 border-t border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+        <label class="flex flex-col gap-1">
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Full Name</span>
+          <input id="edit-name" type="text" required class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container px-3 py-1.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Email</span>
+          <input id="edit-email" type="email" required autocomplete="email" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container px-3 py-1.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
+        </label>
+        <div class="flex items-center gap-2">
+          <button type="submit" class="flex-1 px-3.5 py-2 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-body text-label-md font-semibold hover:opacity-90 cursor-pointer">Save</button>
+          <button id="cancel-edit-profile" type="button" class="px-3.5 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md font-semibold hover:bg-light-surface-container-low cursor-pointer">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left: Complete History of All Items -->
+      <section class="lg:col-span-7 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">History of All Items</h2>
+          <div role="group" aria-label="Filter item history" class="flex items-center gap-1.5">
+            <button type="button" data-hist="all" class="hist-tab px-3 py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm font-semibold cursor-pointer">All</button>
+            <button type="button" data-hist="buyer" class="hist-tab px-3 py-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm font-semibold cursor-pointer">Rented</button>
+            <button type="button" data-hist="seller" class="hist-tab px-3 py-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm font-semibold cursor-pointer">Listed</button>
+          </div>
+        </div>
+
+        <div id="history-list" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <p class="hist-row py-3 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sign in to load your booking and listing history.</p>
+          <div data-role="seller" class="hist-row py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDo3ek_PcIjRSlzdsfGLVTtId-tj6V8ttBVx_Mv5Y_f0vxGmYOzSogYvDJ_2MlyDuvHp58AN_aOS3J4YRF_DZzZo6C2pxdKr9Lo1SlZnBLo6e0uYnIEBoVnsL43hG_sU9Kcv_5KtcoZ1tQPN86WNkLYB6HXg8wmLjwtmRSlckYafODlvEDyXqJ_klHVbTVltCs0jwdct7wUGx-NulRuEU8fIRus5E-7gnCjeHeZf-eb6kbdPzL87RE0" alt="Fluke 87V Multimeter" class="w-12 h-12 rounded object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0">
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface truncate">Fluke 87V True-RMS Multimeter</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">RT-2084 · Dec 12, 2026 · 6h · Seller Payout</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-success font-semibold tabular-nums shrink-0">+₹1,680.00</span>
+          </div>
+
+          <div data-role="buyer" class="hist-row py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAKuhkYRT2osck_nCNf-UFnMCCJhnApp0ZMswyQKZf7rZFhkQn1ybk-0FVADpMlR7tFq4dzTxG1h6Z-8OJCYTkjMU_arv1hQbcpujmxB9-Rm8feERe83CCOKiUXHKpczRXM3n5e-xXjYMHqY_gWbx1ZNowfY7zOZqEbQhA4gXTUrajvbD8BDxjNMPZaVYx3iJjGf7M5inrckpTyd5Spl2AbEdD7CovQXVuNj4QfWqgmkLeN0BkmToq1Lw" alt="18V Brushless Hammer Drill" class="w-12 h-12 rounded object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0">
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface truncate">18V Brushless Hammer Drill</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">RT-4092 · Dec 10, 2026 · 4h · Buyer Order</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums shrink-0">-₹1,400.00</span>
+          </div>
+
+          <div data-role="seller" class="hist-row py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGaRaAPOT8WUNEZjCm6nrGa6NEdXNgbAe7b0gJR0OyYALy5BqcicM8ITKw9REkgROHMKweOcuxcwdoOsjo0XSgi7qRRLXpiKe_X4xQm7ysb2sYVZg8AMwCE55sSodlWgaXHCf6fWuqUYhtk9atschcOJ2ul70CQaqa0V_BU4Dea1UQMn3xMuWH_JKxdfrA2iXbSwmAy98nnpMrU0uXk8JCX5VcQjW3aIOotCTuKiiEguutC8WP3DKWBjM" alt="Portable 100MHz Oscilloscope" class="w-12 h-12 rounded object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0">
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface truncate">Portable 100MHz Oscilloscope</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">RT-5109 · Dec 07, 2026 · 8h · Seller Payout</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-success font-semibold tabular-nums shrink-0">+₹2,560.00</span>
+          </div>
+
+          <div data-role="buyer" class="hist-row py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQp0wk5fP8_ZhtTrgDsrRS7rVzaqnL7GWgVWMrzQdLjjlm2hDpLuzF66thdJXaqAaXet8967VFX576AU0O54301r_e7xggsGbJ_56yn-LaHI-YwhiTEOED5m4ajRpTrNwMu7eB_ko0YamM8YailEn1Snb5VgCPwkA9mtGkI41bYoKn0V8FLacT-lovs79IqMbRWfI2W3OjUo54MARgxT03LtN-LBnl7mNvsqiC14x3Yk4UxQmtlK2JnQ" alt="Cordless Circular Saw" class="w-12 h-12 rounded object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0">
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface truncate">7-1/4 in Cordless Circular Saw</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">RT-3310 · Dec 03, 2026 · 4h · Buyer Order</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums shrink-0">-₹1,800.00</span>
+          </div>
+
+          <div data-role="buyer" class="hist-row py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRpHWzfTyRPci43MbUFI-8RBgDlNQWuI6sxZp_IetGZ0O9oDVn9HHsiMzrg_DmVnTrxfVnlRv98XYRtl3XQXc7EKh5KDENbrbUkjQABqs_uurQX9MYG7BD9zqAd_RFHs6olsEnA5anBGIqFMNrv8qZwQGN8R7v-Nc5xeVeoW6RJH60GyDVXBBL9QQDyeHw7zqsCYZOZilza0Ee0H1e3LUGZDJ0oS-uA4GdcmEt9CZrXhN9oq4" alt="Variable Heat Gun Kit" class="w-12 h-12 rounded object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0">
+                <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface truncate">1500W Variable Heat Gun Kit</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">RT-1940 · Nov 28, 2026 · 2h · Buyer Order</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums shrink-0">-₹440.00</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Language, Theme & Preferences -->
+      <section class="lg:col-span-5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Language, Theme &amp; Preferences</h2>
+
+        <!-- Theme Light / Dark Selector -->
+        <div class="flex flex-col gap-1.5">
+          <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Appearance Theme</span>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-light-mode" type="button" class="inline-flex items-center justify-center gap-2 py-2 px-3 rounded border border-light-primary bg-light-primary-container text-light-on-primary-container font-body text-label-md font-semibold cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+              <span>Light Mode</span>
+            </button>
+            <button id="btn-dark-mode" type="button" class="inline-flex items-center justify-center gap-2 py-2 px-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-md font-semibold cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+              <span>Dark Mode</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Language Selector -->
+        <label class="flex flex-col gap-1.5">
+          <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">App Language</span>
+          <select id="profile-lang-select" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface cursor-pointer">
+            <option value="en">English (US)</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+          </select>
+        </label>
+
+        <div class="flex flex-col gap-3 pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <label class="flex items-center justify-between gap-3 p-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container cursor-pointer">
+            <div>
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Courier alert preference</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Saved in this browser only; notifications are not configured.</p>
+            </div>
+            <input id="pref-courier-alerts" type="checkbox" class="w-5 h-5 rounded text-light-primary focus:ring-light-primary cursor-pointer">
+          </label>
+
+          <label class="flex items-center justify-between gap-3 p-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container cursor-pointer">
+            <div>
+              <p class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Return reminder preference</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Saved in this browser only; reminders are not sent.</p>
+            </div>
+            <input id="pref-return-reminder" type="checkbox" class="w-5 h-5 rounded text-light-primary focus:ring-light-primary cursor-pointer">
+          </label>
+        </div>
+
+        <button id="save-prefs-btn" type="button" class="w-full px-4 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg font-semibold hover:opacity-90 active:scale-[0.98] transition-transform duration-state-change ease-state-change cursor-pointer">
+          Save Preferences
+        </button>
+        <p id="prefs-saved-msg" hidden class="font-body text-body-sm text-light-tertiary dark:text-dark-tertiary">Preferences updated.</p>
+
+        <div class="pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Payment processing</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Not configured</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            The app stores pending payment records only. No card or payout details are saved and no money is collected.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Shared App Shell Footer -->
+  <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low py-6 px-4 md:px-6 mt-auto">
+    <div class="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rental Tools · Peer-to-peer electrical &amp; workshop equipment dispatch</p>
+      <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Insured up to ₹4,00,000</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const saveBtn = document.getElementById('save-prefs-btn');
+      const msg = document.getElementById('prefs-saved-msg');
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const btnLight = document.getElementById('btn-light-mode');
+      const btnDark = document.getElementById('btn-dark-mode');
+      const langSelect = document.getElementById('lang-select');
+      const profileLangSelect = document.getElementById('profile-lang-select');
+      const toggleEditBtn = document.getElementById('toggle-edit-profile');
+      const editForm = document.getElementById('edit-profile-form');
+      const cancelEditBtn = document.getElementById('cancel-edit-profile');
+      const nameDisplay = document.getElementById('profile-name-display');
+      const metaDisplay = document.getElementById('profile-meta-display');
+      const roleDisplay = document.getElementById('profile-role-display');
+      const profileStatus = document.getElementById('profile-status');
+      const historyList = document.getElementById('history-list');
+      const signOutLink = document.getElementById('sign-out-link');
+      const apiUrl = window.RENTAL_TOOLS_API_BASE;
+      const courierAlertPreference = document.getElementById('pref-courier-alerts');
+      const returnReminderPreference = document.getElementById('pref-return-reminder');
+
+      const i18n = {
+        en: { edit_profile: 'Edit Profile', manage_fleet: 'Manage Fleet', sign_out: 'Sign Out' },
+        es: { edit_profile: 'Editar Perfil', manage_fleet: 'Gestionar Flota', sign_out: 'Cerrar Sesión' },
+        fr: { edit_profile: 'Modifier Profil', manage_fleet: 'Gérer la Flotte', sign_out: 'Déconnexion' },
+        hi: { edit_profile: 'प्रोफ़ाइल बदलें', manage_fleet: 'फ्लीट प्रबंधित करें', sign_out: 'साइन आउट' }
+      };
+
+      function syncLanguage(val) {
+        langSelect.value = val;
+        profileLangSelect.value = val;
+        const dict = i18n[val] || i18n.en;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.dataset.i18n;
+          if (dict[k]) el.textContent = dict[k];
+        });
+      }
+      langSelect.addEventListener('change', () => syncLanguage(langSelect.value));
+      profileLangSelect.addEventListener('change', () => syncLanguage(profileLangSelect.value));
+      try {
+        const savedLanguage = localStorage.getItem('rt-language');
+        if (savedLanguage && i18n[savedLanguage]) syncLanguage(savedLanguage);
+        const savedReminders = JSON.parse(localStorage.getItem('rt-reminder-preferences') || '{}');
+        courierAlertPreference.checked = savedReminders.courierAlerts === true;
+        returnReminderPreference.checked = savedReminders.returnReminder === true;
+      } catch (error) {
+        profileStatus.textContent = 'Browser preferences could not be loaded.';
+      }
+
+      const activeBtnCls = 'inline-flex items-center justify-center gap-2 py-2 px-3 rounded border border-light-primary bg-light-primary-container text-light-on-primary-container font-body text-label-md font-semibold cursor-pointer';
+      const inactiveBtnCls = 'inline-flex items-center justify-center gap-2 py-2 px-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-md font-semibold cursor-pointer';
+
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        btnLight.className = isDark ? inactiveBtnCls : activeBtnCls;
+        btnDark.className = isDark ? activeBtnCls : inactiveBtnCls;
+        try { localStorage.setItem('rt-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      }
+      try { if (localStorage.getItem('rt-theme') === 'dark') applyTheme(true); } catch (e) {}
+      themeToggle.addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark')));
+      btnLight.addEventListener('click', () => applyTheme(false));
+      btnDark.addEventListener('click', () => applyTheme(true));
+
+      toggleEditBtn.addEventListener('click', () => {
+        editForm.hidden = !editForm.hidden;
+      });
+      cancelEditBtn.addEventListener('click', () => {
+        editForm.hidden = true;
+      });
+      editForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const newName = document.getElementById('edit-name').value.trim();
+        const newEmail = document.getElementById('edit-email').value.trim();
+        const token = localStorage.getItem('token');
+        if (!token) {
+          profileStatus.textContent = 'Sign in before updating your profile.';
+          return;
+        }
+
+        const saveButton = editForm.querySelector('button[type="submit"]');
+        saveButton.disabled = true;
+        profileStatus.textContent = 'Saving profile…';
+        try {
+          const response = await fetch(`${apiUrl}/auth/me`, {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({ full_name: newName, email: newEmail })
+          });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.message || 'Profile update failed.');
+
+          nameDisplay.textContent = data.user.full_name;
+          metaDisplay.textContent = data.user.email;
+          localStorage.setItem('user', JSON.stringify(data.user));
+          profileStatus.textContent = data.message;
+          editForm.hidden = true;
+        } catch (error) {
+          profileStatus.textContent = error.message || 'Profile update failed.';
+        } finally {
+          saveButton.disabled = false;
+        }
+      });
+
+      signOutLink.addEventListener('click', () => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+      });
+
+      function createHistoryRow(role, title, detail, amount) {
+        const row = document.createElement('div');
+        row.dataset.role = role;
+        row.className = 'hist-row py-3 flex items-center justify-between gap-3';
+        const content = document.createElement('div');
+        content.className = 'min-w-0';
+        const heading = document.createElement('p');
+        heading.className = 'font-body text-title-md text-light-on-surface dark:text-dark-on-surface truncate';
+        heading.textContent = title;
+        const description = document.createElement('p');
+        description.className = 'font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+        description.textContent = detail;
+        content.append(heading, description);
+        const value = document.createElement('span');
+        value.className = 'font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0';
+        value.textContent = amount;
+        row.append(content, value);
+        return row;
+      }
+
+      async function loadAccount() {
+        const token = localStorage.getItem('token');
+        historyList.replaceChildren();
+        if (!token) {
+          profileStatus.textContent = 'Sign in to view and edit your account.';
+          metaDisplay.textContent = 'No account loaded.';
+          historyList.append(createHistoryRow('buyer', 'Sign in required', 'Your account history appears here after sign-in.', ''));
+          return;
+        }
+
+        try {
+          const response = await fetch(`${apiUrl}/auth/me`, {
+            headers: { Authorization: `Bearer ${token}` }
+          });
+          const user = await response.json();
+          if (!response.ok) throw new Error(user.message || 'Could not load your profile.');
+
+          nameDisplay.textContent = user.full_name;
+          metaDisplay.textContent = user.email;
+          roleDisplay.textContent = user.role;
+          document.getElementById('edit-name').value = user.full_name;
+          document.getElementById('edit-email').value = user.email;
+          localStorage.setItem('user', JSON.stringify(user));
+          profileStatus.textContent = '';
+
+          const historyRequests = [];
+          if (['buyer', 'both'].includes(user.role)) {
+            historyRequests.push(fetch(`${apiUrl}/bookings/my-bookings`, {
+              headers: { Authorization: `Bearer ${token}` }
+            }).then(async result => {
+              const data = await result.json();
+              if (!result.ok) throw new Error(data.message || 'Could not load booking history.');
+              return (Array.isArray(data) ? data : []).map(booking => ({
+                role: 'buyer',
+                title: booking.tool_name || 'Rental booking',
+                detail: `Booking #${booking.booking_id} · ${booking.status}`,
+                amount: `₹${Number(booking.total_amount || 0).toFixed(2)}`
+              }));
+            }));
+          }
+          if (['seller', 'both'].includes(user.role)) {
+            historyRequests.push(fetch(`${apiUrl}/tools/my-listings`, {
+              headers: { Authorization: `Bearer ${token}` }
+            }).then(async result => {
+              const data = await result.json();
+              if (!result.ok) throw new Error(data.message || 'Could not load listing history.');
+              return (Array.isArray(data) ? data : []).map(listing => ({
+                role: 'seller',
+                title: listing.name,
+                detail: `Listing · ${listing.status} · quantity ${listing.quantity || 0}`,
+                amount: listing.listing_type === 'sale'
+                  ? `Sale ₹${Number(listing.sale_price || 0).toFixed(2)}`
+                  : `₹${Number(listing.hourly_rate || 0).toFixed(2)}/hr`
+              }));
+            }));
+          }
+
+          const groups = await Promise.all(historyRequests);
+          const items = groups.flat();
+          if (!items.length) {
+            historyList.append(createHistoryRow('buyer', 'No history yet', 'Bookings and listings will appear here.', ''));
+            return;
+          }
+          items.forEach(item => {
+            historyList.append(createHistoryRow(item.role, item.title, item.detail, item.amount));
+          });
+        } catch (error) {
+          profileStatus.textContent = error.message || 'Could not load your account.';
+          historyList.replaceChildren(
+            createHistoryRow('buyer', 'History unavailable', error.message || 'Could not load account history.', '')
+          );
+        }
+      }
+
+      loadAccount();
+
+      document.querySelectorAll('.hist-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const filter = tab.dataset.hist;
+          document.querySelectorAll('.hist-tab').forEach(t => {
+            t.className = 'hist-tab px-3 py-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm font-semibold cursor-pointer';
+          });
+          tab.className = 'hist-tab px-3 py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm font-semibold cursor-pointer';
+          document.querySelectorAll('.hist-row').forEach(row => {
+            row.hidden = !(filter === 'all' || row.dataset.role === filter);
+          });
+        });
+      });
+
+      saveBtn.addEventListener('click', () => {
+        try {
+          localStorage.setItem('rt-language', langSelect.value);
+          localStorage.setItem('rt-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+          localStorage.setItem('rt-reminder-preferences', JSON.stringify({
+            courierAlerts: courierAlertPreference.checked,
+            returnReminder: returnReminderPreference.checked
+          }));
+        } catch (error) {
+          msg.textContent = 'Could not save preferences in this browser.';
+          msg.hidden = false;
+          return;
+        }
+        msg.textContent = 'Preferences saved in this browser. Notifications are not configured.';
+        msg.hidden = false;
+        setTimeout(() => { msg.hidden = true; }, 2500);
+      });
+
+      // Mouse tracker & interactive card spotlight
+      const mouseGlow = document.getElementById('mouse-glow');
+      const cursorRing = document.getElementById('cursor-ring');
+      let targetX = window.innerWidth / 2, targetY = window.innerHeight / 3;
+      let ringX = targetX, ringY = targetY;
+      let rafRunning = false;
+
+      document.querySelectorAll('section.rounded-md').forEach((el, idx) => {
+        el.classList.add('interactive-card', idx === 0 ? 'animate-app-enter' : `animate-card-${idx}`);
+      });
+
+      function tickCursor() {
+        ringX += (targetX - ringX) * 0.2;
+        ringY += (targetY - ringY) * 0.2;
+        if (cursorRing) {
+          cursorRing.style.left = ringX + 'px';
+          cursorRing.style.top = ringY + 'px';
+        }
+        if (Math.abs(targetX - ringX) > 0.2 || Math.abs(targetY - ringY) > 0.2) {
+          requestAnimationFrame(tickCursor);
+        } else {
+          rafRunning = false;
+        }
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (mouseGlow) {
+          mouseGlow.style.setProperty('--mx', e.clientX + 'px');
+          mouseGlow.style.setProperty('--my', e.clientY + 'px');
+        }
+        if (cursorRing) cursorRing.style.opacity = '1';
+        if (!rafRunning) {
+          rafRunning = true;
+          requestAnimationFrame(tickCursor);
+        }
+      }, { passive: true });
+
+      window.addEventListener('mousedown', () => { if (cursorRing) cursorRing.classList.add('scale-75'); });
+      window.addEventListener('mouseup', () => { if (cursorRing) cursorRing.classList.remove('scale-75'); });
+
+      document.querySelectorAll('a, button, select, input, label, .interactive-card').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          if (cursorRing) cursorRing.classList.add('w-11', 'h-11', 'bg-light-primary/10', 'dark:bg-dark-primary/10');
+        });
+        el.addEventListener('mouseleave', () => {
+          if (cursorRing) cursorRing.classList.remove('w-11', 'h-11', 'bg-light-primary/10', 'dark:bg-dark-primary/10');
+        });
+      });
+
+      document.querySelectorAll('.interactive-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--card-x', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--card-y', (e.clientY - rect.top) + 'px');
+        }, { passive: true });
+      });
+    })();
+  </script>
+
+
+</body></html>
