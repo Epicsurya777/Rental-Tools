@@ -39,8 +39,11 @@ npm install
 npm start
 ```
 
-The tracking schema is initialized before the server starts. Startup fails
-with a message if required environment settings or the database are unavailable.
+The users, tools, bookings, payments, and tracking schemas are initialized
+before the server starts. Initialization is repeatable and only adds missing
+tables or supported columns; it does not delete or rewrite existing records.
+Startup fails with a message if required environment settings or the database
+are unavailable.
 Seller-uploaded tool photos are uploaded as multipart files and stored under
 `BackEnd/uploads/tool-images`. MySQL stores the public path in
 `tools.image_url`; supported formats are JPG/JPEG, PNG, and WEBP, up to 1 MB.

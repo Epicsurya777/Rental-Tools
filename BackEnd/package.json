@@ -8,7 +8,7 @@
   },
   "scripts": {
     "start": "node server.js",
-    "test": "node --test && node --check server.js && node --check db.js && node --check auth.js && node --check auth-middleware.js && node --check tools.js && node --check image-upload.js && node --check bookings.js && node --check payments.js && node --check tracking-schema.js && node --check config.js && node --check roles.js"
+    "test": "node --test && node --check server.js && node --check db.js && node --check auth.js && node --check auth-middleware.js && node --check tools.js && node --check image-upload.js && node --check bookings.js && node --check payments.js && node --check core-schema.js && node --check tracking-schema.js && node --check config.js && node --check roles.js"
   },
   "keywords": [],
   "author": "",

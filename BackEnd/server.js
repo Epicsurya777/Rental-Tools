@@ -11,6 +11,7 @@ const toolRoutes = require('./tools');
 const bookingRoutes = require('./bookings');
 const paymentRoutes = require('./payments');
 const cors = require('cors');
+const ensureCoreSchema = require('./core-schema');
 const ensureTrackingSchema = require('./tracking-schema');
 
 const app = express();
@@ -59,7 +60,8 @@ app.get('/', (req, res) => {
 
 const PORT = Number(process.env.PORT || 5000);
 
-ensureTrackingSchema(db)
+ensureCoreSchema(db)
+    .then(() => ensureTrackingSchema(db))
     .then(() => {
         console.log('MySQL Connected Successfully!');
         app.listen(PORT, '0.0.0.0', () => {
@@ -67,7 +69,7 @@ ensureTrackingSchema(db)
         });
     })
     .catch((error) => {
-        console.error('Live tracking schema initialization failed:', error.message);
+        console.error('Database schema initialization failed:', error.message);
         db.end(() => {});
         process.exitCode = 1;
     });
