@@ -57,12 +57,12 @@ app.get('/', (req, res) => {
     res.redirect('/home_rental_tools/code.html');
 });
 
-const PORT = config.getPort();
+const PORT = Number(process.env.PORT || 5000);
 
 ensureTrackingSchema(db)
     .then(() => {
         console.log('MySQL Connected Successfully!');
-        app.listen(PORT, () => {
+        app.listen(PORT, '0.0.0.0', () => {
             console.log(`Rental Tools Server running on port ${PORT}`);
         });
     })
